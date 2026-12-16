@@ -184,6 +184,39 @@ footer.site a:hover{color:var(--accent-dark);text-decoration:underline;text-unde
   .card{padding:20px}
   section.block{padding:28px 0}
 }
+/* Enhance pass 2: hero CTA, card use-case, tool-page pattern, result emphasis */
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-cta .btn{padding:14px 24px;font-size:17px}
+.card{display:flex;flex-direction:column}
+.card .use{margin-top:10px;font-size:14px;color:var(--accent-dark);font-weight:600}
+.card .go{margin-top:auto;padding-top:16px}
+.card .icon{transition:background-color .16s,transform .16s}
+.card:hover .icon{background:#ccfbf1;transform:scale(1.05)}
+.page-head .badges{margin-top:16px}
+.drop svg{display:block;margin:0 auto 8px}
+.drop p strong{color:var(--ink);font-size:18px}
+.drop:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+.drop.drag{transform:scale(1.005)}
+.drop{transition:border-color .15s,background-color .15s,transform .15s}
+.preview-box figure{margin:18px 0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.preview-box figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+#resultBox,#toolBox,#sheetPreview{border-top:1.5px solid #ccfbf1;margin-top:22px;padding-top:6px}
+#sheetPreview h2{font-size:21px;margin:16px 0 6px}
+#sheetCanvas{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.sticky-actions,.mobile-download-bar{box-shadow:0 -10px 24px -18px rgba(17,94,89,.55)}
+.sticky-actions .btn,.mobile-download-bar .btn{font-size:17px;padding:14px 22px}
+.preview-actions .btn{font-size:16px}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]:hover{transform:none}
+.other-tools a{display:block;line-height:1.4;box-shadow:0 1px 2px rgba(28,36,32,.04)}
+.other-tools a small{display:block;margin-top:4px;color:var(--muted);font-weight:500;font-size:14px}
+.other-tools a:hover small{color:var(--accent-dark)}
+footer.site nav:first-child{border-bottom:1px solid var(--line);padding-bottom:14px}
+@media(max-width:680px){
+  .hero-cta .btn{flex:1 1 100%}
+  .preview-box figure{padding:10px}
+}
 @media print{
   .sticky-actions,.mobile-download-bar{display:none!important}
   header.site,footer.site,.no-print{display:none!important}
