@@ -349,6 +349,20 @@ input[type=text],input[type=number],input[type=email],input[type=tel],input[type
 .card:hover .go{transform:none}
 .other-tools a:hover{transform:none;border-color:var(--line-strong)}
 @media(max-width:680px){.hero{padding-top:48px}.privacy-panel{border-radius:16px}}
+/* Trust strip: title aur description saaf alag — ek nazar me scan ho */
+.trust-strip li{display:flex;flex-direction:column;gap:6px}
+.trust-strip strong{display:flex;align-items:baseline;gap:8px;font-size:17px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--ink);margin:0}
+.trust-strip strong::before{content:"✓";color:var(--accent);font-weight:700;font-size:15px;flex:none}
+.trust-strip span{display:block;font-size:14px;line-height:1.5;color:var(--muted);padding-left:23px}
+@media(max-width:820px){
+  .trust-strip li{padding:18px 16px}
+  .trust-strip strong{font-size:16px}
+}
+@media(max-width:400px){
+  .trust-strip li{padding:16px 12px}
+  .trust-strip span{padding-left:0}
+  .trust-strip strong{gap:6px}
+}
 @media print{
   .sticky-actions,.mobile-download-bar{display:none!important}
   header.site,footer.site,.no-print{display:none!important}
