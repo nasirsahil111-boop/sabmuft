@@ -296,6 +296,59 @@ footer.site{background:var(--surface)}
   .panel{padding:18px 16px}
   .page-head{padding-top:34px}
 }
+/* Unslop pass (heydamir/unslop, CC BY 4.0): quiet chrome, one moment, craft details.
+   Direction: roz ke kaam ke free tools, phone-first India; character: seedha, bharosemand, halka garam;
+   world: dukaan counter aur sarkari form ki kagzi duniya, warm paper + deep teal;
+   moment: teal privacy panel; signature: "muft" teal wordmark + checkmark vaade. */
+/* Color: ek hi ramp — purane mint hex hata kar tokens par; rangdar shadow neutral */
+:root{--shadow-btn:inset 0 1px 0 oklch(1 0 0/.16),0 2px 0 var(--accent-deep),0 10px 18px -12px oklch(0.21 0.018 200/.45)}
+::selection{background:var(--accent-soft)}
+header.site{box-shadow:0 1px 0 var(--line)}
+.card:hover{box-shadow:0 2px 0 oklch(0.21 0.018 200/.03),0 18px 34px -20px oklch(0.21 0.018 200/.35)}
+.card:hover .icon{background:var(--accent-soft)}
+.faq details[open]{border-color:var(--line-strong)}
+input:hover,select:hover,textarea:hover{border-color:var(--line-strong)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px var(--accent-soft)}
+.drop{border-color:var(--line-strong)}
+.drop.drag{background:var(--accent-soft)}
+.msg.ok{border-color:var(--line)}
+#resultBox,#toolBox,#sheetPreview{border-top-color:var(--line)}
+.sticky-actions,.mobile-download-bar{box-shadow:0 -10px 24px -20px oklch(0.21 0.018 200/.4)}
+/* Accent sirf jahan matlab hai: section underline bar aur card use-line ka teal hatao */
+section.block h2::after{display:none}
+.card .use{color:var(--muted);font-weight:500}
+.step{border-top-color:var(--line-strong)}
+.badge::before{font-weight:600;color:var(--accent)}
+/* Type: aadhe-pixel sizes khatm, ek scale; nakli 800 weight hatao */
+body{font-size:16px}
+label.f{font-size:14px}
+.card p{font-size:15px}
+.trust-strip strong{font-size:16px}
+.trust-strip span{font-size:14px}
+.page-head p{font-size:17px}
+.guide p{font-size:16px}
+.privacy-panel li{font-size:16px}
+.totals .grand{font-weight:700}
+/* Icons: ek stroke, rang token se */
+.card .icon svg{stroke-width:1.5}
+.drop svg{stroke:var(--accent);stroke-width:1.5}
+/* Details: radius size ke hisaab se, pill sirf progress me */
+.btn{border-radius:10px}
+input[type=text],input[type=number],input[type=email],input[type=tel],input[type=date],select,textarea{border-radius:10px}
+.tpl-btn{border-radius:10px}
+.privacy-panel{border-radius:20px}
+/* Layout: hero ko saans, featured tool card bada — barabar cards ka template rhythm todo */
+.hero{padding-top:80px}
+.trust-strip{margin-top:8px}
+@media(min-width:900px){.tools .card.featured{grid-column:span 2}}
+/* Motion: hover par scale/slide nahi, ek easing, chhota lift */
+.card{transition:border-color .15s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1),box-shadow .15s cubic-bezier(.22,1,.36,1)}
+.card:hover{transform:translateY(-2px)}
+.card:hover .icon{transform:none}
+.card .go{transition:none}
+.card:hover .go{transform:none}
+.other-tools a:hover{transform:none;border-color:var(--line-strong)}
+@media(max-width:680px){.hero{padding-top:48px}.privacy-panel{border-radius:16px}}
 @media print{
   .sticky-actions,.mobile-download-bar{display:none!important}
   header.site,footer.site,.no-print{display:none!important}
