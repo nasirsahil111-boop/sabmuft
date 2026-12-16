@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passport Photo Maker Free — 35x45mm, Bina Watermark | SabMuft</title>
+<meta name="description" content="Free passport photo maker: photo upload karo, 35x45mm size me crop karo aur 8 photo wali print sheet download karo. No signup, no watermark, photo browser me hi rehti hai.">
+<link rel="canonical" href="https://sabmuft.in/passport-photo-maker">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SabMuft">
+<meta property="og:title" content="Passport Photo Maker Free — 35x45mm, bina watermark">
+<meta property="og:description" content="Ghar baithe passport size photo banao aur print sheet download karo. Free, bina signup, bina watermark.">
+<meta property="og:url" content="https://sabmuft.in/passport-photo-maker">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Passport Photo Maker — SabMuft",
+  "url": "https://sabmuft.in/passport-photo-maker",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}
+}
+</script>
+<style>
+  .crop-wrap{display:flex;justify-content:center;margin:16px 0}
+  #cropCanvas{width:min(350px,100%);height:auto;border:2px solid var(--accent);border-radius:8px;touch-action:none;cursor:grab;background:#fff}
+  #cropCanvas:active{cursor:grabbing}
+  .bg-opts{display:flex;gap:10px;flex-wrap:wrap}
+  .bg-opts label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;min-height:48px;cursor:pointer;font-weight:600}
+  .bg-opts input{width:20px;height:20px;accent-color:var(--accent)}
+  #sheetPreview{margin-top:20px}
+  #sheetPreview h2{font-size:19px;margin:0 0 4px}
+  #sheetCanvas{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+  .hint{color:var(--muted);font-size:14.5px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Passport photo ka sahi size kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "India me passport aur zyadatar sarkari form ke liye photo ka size 35x45mm hota hai. Ye tool bilkul wahi size banata hai — print sheet par har photo 35x45mm ki hi aayegi."}}, {"@type": "Question", "name": "Print kahan karun?", "acceptedAnswer": {"@type": "Answer", "text": "Print sheet download karke kisi bhi photo studio par le jao aur “4x6 print” bolo — aam taur par 20-40 rupaye me ho jata hai. Ghar par printer hai to photo paper par 6x4 inch size me print karo, “fit to page” band rakho taaki size na badle."}}, {"@type": "Question", "name": "Background safed hona chahiye kya?", "acceptedAnswer": {"@type": "Answer", "text": "Haan, zyadatar form me safed ya halka background maangte hain. Ye tool AI se background nahi hatata, isliye safed deewar ke saamne din ki roshni me photo lo. Agar background hatana hi hai, to pehle hamara Background Remover use karo, phir woh photo yahan dalo."}}, {"@type": "Question", "name": "Photo kaisi honi chahiye taaki form reject na ho?", "acceptedAnswer": {"@type": "Answer", "text": "Chehra seedha camera ki taraf, dono aankhein khuli, topi/chashma (kaala) nahi, aur sir ke upar thodi jagah. Photo 6 mahine se purani na ho. Har form ke niyam alag ho sakte hain — form ki hidayat ek baar padh lena."}}, {"@type": "Question", "name": "Meri photo kahin upload hoti hai kya? Paise lagenge?", "acceptedAnswer": {"@type": "Answer", "text": "Nahi aur nahi. Photo aapke browser me hi banti hai, server par nahi jati. Tool bilkul free hai — na signup, na watermark."}}]}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="SabMuft home">Sab<span>Muft</span></a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/background-remover">Background Remover</a>
+      <a href="/photo-enhancer">Photo Enhancer</a>
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/gst-invoice-maker">GST Invoice</a>
+      <a href="/passport-photo-maker" aria-current="page">Passport Photo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <h1>Passport Photo Maker Free — 35x45mm, bina watermark</h1>
+    <p>Apni photo upload karo, chehra frame me set karo, aur 8 photo wali print sheet download kar lo. Studio jaane ki zaroorat nahi — photo aapke browser me hi banti hai, server par nahi jati.</p>
+    <div class="badges" style="justify-content:flex-start" aria-label="Khaas baatein">
+      <span class="badge">No signup</span>
+      <span class="badge">No watermark</span>
+      <span class="badge">35x45mm size</span>
+      <span class="badge">Photo server par nahi jati</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Passport photo tool">
+    <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="Photo upload karo — click karo ya photo yahan kheench kar chhodo">
+      <p><strong>Photo yahan chhodo ya click karke chuno</strong></p>
+      <p>JPG ya PNG photo chalegi. Safed ya halki deewar ke saamne li gayi photo sabse achhi rahegi.</p>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" class="sr-only" aria-label="Photo chuno">
+    <div class="msg err" id="errMsg" role="alert"></div>
+
+    <div id="editor" hidden>
+      <div class="crop-wrap">
+        <canvas id="cropCanvas" width="350" height="450" aria-label="Passport photo crop frame — photo ko ungli ya mouse se kheench kar set karo"></canvas>
+      </div>
+      <p class="hint" style="text-align:center">Photo ko kheench (drag) kar chehra beech me rakho. Sir ke upar thodi si jagah chhodo.</p>
+
+      <label class="f" for="zoom">Zoom</label>
+      <div class="slider-row">
+        <span aria-hidden="true">Chhota</span>
+        <input type="range" id="zoom" min="30" max="300" value="100" aria-label="Photo zoom">
+        <output id="zoomOut" for="zoom">100%</output>
+      </div>
+
+      <label class="f" id="bgLabel">Background</label>
+      <div class="bg-opts" role="radiogroup" aria-labelledby="bgLabel">
+        <label><input type="radio" name="bg" value="original" checked> Original</label>
+        <label><input type="radio" name="bg" value="white"> Safed (white)</label>
+      </div>
+      <p class="hint">Sach baat: ye tool AI se background nahi hatata. &ldquo;Safed&rdquo; option sirf frame ki khaali jagah ko safed karta hai. Isliye safed ya halki deewar ke saamne wali photo use karo — wahi form me chalegi. Background hatana hai to pehle <a href="/background-remover">Background Remover</a> use kar lo.</p>
+
+      <div class="row" style="margin-top:16px">
+        <button type="button" class="btn ghost small" id="rotateBtn" aria-label="Photo 90 degree ghumao">Photo ghumao (90&deg;)</button>
+        <button type="button" class="btn ghost small" id="resetBtn" aria-label="Photo dobara set karo">Reset</button>
+      </div>
+
+      <div id="sheetPreview">
+        <h2>Print sheet preview — 8 photo</h2>
+        <p class="hint" style="margin:0 0 10px">Download karne par bilkul aisi hi sheet milegi. Photo ghumao ya zoom karo, preview apne aap badal jayega.</p>
+        <canvas id="sheetCanvas" width="900" height="600" aria-label="8 passport photo wali print sheet ka live preview"></canvas>
+        <p class="hint">Print sheet 6x4 inch (300 dpi) ki hai — studio par &ldquo;4x6 print&rdquo; bolo, sheet par 8 photo 35x45mm ke exact size me aayengi. Halki line par kaat lena.</p>
+      </div>
+
+      <div class="row sticky-actions">
+        <button type="button" class="btn" id="sheetBtn" aria-label="8 photo wali print sheet download karo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Print Sheet Download karo (8 photo)
+        </button>
+        <button type="button" class="btn ghost" id="singleBtn" aria-label="Ek passport photo download karo">Ek photo download karo</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Aksar puche jaane wale sawaal</h2>
+    <details>
+      <summary>Passport photo ka sahi size kya hai?</summary>
+      <p>India me passport aur zyadatar sarkari form ke liye photo ka size 35x45mm hota hai. Ye tool bilkul wahi size banata hai — print sheet par har photo 35x45mm ki hi aayegi.</p>
+    </details>
+    <details>
+      <summary>Print kahan karun?</summary>
+      <p>Print sheet download karke kisi bhi photo studio par le jao aur &ldquo;4x6 print&rdquo; bolo — aam taur par 20-40 rupaye me ho jata hai. Ghar par printer hai to photo paper par 6x4 inch size me print karo, &ldquo;fit to page&rdquo; band rakho taaki size na badle.</p>
+    </details>
+    <details>
+      <summary>Background safed hona chahiye kya?</summary>
+      <p>Haan, zyadatar form me safed ya halka background maangte hain. Ye tool AI se background nahi hatata, isliye safed deewar ke saamne din ki roshni me photo lo. Agar background hatana hi hai, to pehle hamara <a href="/background-remover">Background Remover</a> use karo, phir woh photo yahan dalo.</p>
+    </details>
+    <details>
+      <summary>Photo kaisi honi chahiye taaki form reject na ho?</summary>
+      <p>Chehra seedha camera ki taraf, dono aankhein khuli, topi/chashma (kaala) nahi, aur sir ke upar thodi jagah. Photo 6 mahine se purani na ho. Har form ke niyam alag ho sakte hain — form ki hidayat ek baar padh lena.</p>
+    </details>
+    <details>
+      <summary>Meri photo kahin upload hoti hai kya? Paise lagenge?</summary>
+      <p>Nahi aur nahi. Photo aapke browser me hi banti hai, server par nahi jati. Tool bilkul free hai — na signup, na watermark.</p>
+    </details>
+  </section>
+
+  <section class="block" aria-labelledby="other-heading">
+    <h2 id="other-heading">Baaki free tools</h2>
+    <div class="other-tools">
+      <a href="/background-remover">Background Remover</a>
+      <a href="/photo-enhancer">Photo Enhancer</a>
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/gst-invoice-maker">GST Invoice Maker</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/background-remover">Background Remover</a>
+      <a href="/photo-enhancer">Photo Enhancer</a>
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/gst-invoice-maker">GST Invoice Maker</a>
+      <a href="/passport-photo-maker">Passport Photo Maker</a>
+    </nav>
+    <p><strong>SabMuft</strong> — Sab tools, bilkul muft.</p>
+    <p>Privacy: aapki photo aapke browser me hi rehti hai. Hum kuch bhi server par upload ya save nahi karte.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  // Passport photo: 35x45mm. At 300 dpi: 35/25.4*300 = 413.4 -> 413px, 45/25.4*300 = 531.5 -> 531px.
+  var PHOTO_W = 413, PHOTO_H = 531;
+  // Print sheet: 6x4 inch at 300 dpi = 1800x1200 (landscape, taaki 8 photo full size me fit hon:
+  // 4 cols x 413 = 1652 <= 1800, 2 rows x 531 = 1062 <= 1200).
+  var SHEET_W = 1800, SHEET_H = 1200, COLS = 4, ROWS = 2, GAP = 24;
+  var MARGIN_X = (SHEET_W - COLS * PHOTO_W - (COLS - 1) * GAP) / 2; // 38
+  var MARGIN_Y = (SHEET_H - ROWS * PHOTO_H - (ROWS - 1) * GAP) / 2; // 57
+  var FRAME_W = 350, FRAME_H = 450; // crop frame, 35:45 ratio
+
+  var drop = document.getElementById("dropZone");
+  var fileInput = document.getElementById("fileInput");
+  var errMsg = document.getElementById("errMsg");
+  var editor = document.getElementById("editor");
+  var canvas = document.getElementById("cropCanvas");
+  var ctx = canvas.getContext("2d");
+  var zoom = document.getElementById("zoom");
+  var zoomOut = document.getElementById("zoomOut");
+
+  var img = null, rotation = 0, coverScale = 1, scale = 1, offX = 0, offY = 0;
+
+  function showError(text) {
+    errMsg.textContent = text;
+    errMsg.classList.add("show");
+  }
+  function clearError() { errMsg.classList.remove("show"); }
+
+  function rotatedDims() {
+    return (rotation % 180 === 0)
+      ? { w: img.naturalWidth, h: img.naturalHeight }
+      : { w: img.naturalHeight, h: img.naturalWidth };
+  }
+
+  function fitCover() {
+    var d = rotatedDims();
+    coverScale = Math.max(FRAME_W / d.w, FRAME_H / d.h);
+    scale = coverScale;
+    offX = 0; offY = 0;
+    zoom.value = 100;
+    zoomOut.textContent = "100%";
+  }
+
+  function bgMode() {
+    var checked = document.querySelector('input[name="bg"]:checked');
+    return checked ? checked.value : "original";
+  }
+
+  // Draw the cropped photo onto any canvas of size w x h (35:45 ratio).
+  function drawPhoto(c, w, h) {
+    var k = w / FRAME_W;
+    c.save();
+    c.fillStyle = "#ffffff";
+    c.fillRect(0, 0, w, h);
+    c.translate(w / 2 + offX * k, h / 2 + offY * k);
+    c.rotate(rotation * Math.PI / 180);
+    c.scale(scale * k, scale * k);
+    c.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+    c.restore();
+  }
+
+  function render() {
+    if (!img) return;
+    // Dono mode me drawing ek jaisi hai; khaali jagah safed rehti hai (JPG me transparency nahi hoti).
+    drawPhoto(ctx, FRAME_W, FRAME_H);
+    scheduleSheetPreview();
+  }
+
+  // Sheet ko kisi bhi size par banao (preview chhota, download full 1800x1200).
+  function drawSheet(c, w, h) {
+    var k = w / SHEET_W;
+    c.fillStyle = "#ffffff";
+    c.fillRect(0, 0, w, h);
+    var single = document.createElement("canvas");
+    single.width = Math.round(PHOTO_W * k);
+    single.height = Math.round(PHOTO_H * k);
+    drawPhoto(single.getContext("2d"), single.width, single.height);
+    for (var r = 0; r < ROWS; r++) {
+      for (var col = 0; col < COLS; col++) {
+        var x = (MARGIN_X + col * (PHOTO_W + GAP)) * k;
+        var y = (MARGIN_Y + r * (PHOTO_H + GAP)) * k;
+        c.drawImage(single, x, y);
+        c.strokeStyle = "#cbd5d1";
+        c.lineWidth = 1;
+        c.strokeRect(x + 0.5, y + 0.5, single.width - 1, single.height - 1);
+      }
+    }
+  }
+
+  var sheetTimer = null;
+  function scheduleSheetPreview() {
+    // Drag/zoom ke beech har frame par sheet na banao — rukne par ek baar banao.
+    clearTimeout(sheetTimer);
+    sheetTimer = setTimeout(function () {
+      if (!img) return;
+      var sc = document.getElementById("sheetCanvas");
+      drawSheet(sc.getContext("2d"), sc.width, sc.height);
+    }, 160);
+  }
+
+  function loadFile(file) {
+    clearError();
+    if (!file || file.type.indexOf("image/") !== 0) {
+      showError("Ye photo nahi lagti. JPG ya PNG photo chuno.");
+      return;
+    }
+    var url = URL.createObjectURL(file);
+    var image = new Image();
+    image.onload = function () {
+      img = image;
+      rotation = 0;
+      editor.hidden = false;
+      fitCover();
+      render();
+      editor.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    image.onerror = function () {
+      URL.revokeObjectURL(url);
+      showError("Photo khul nahi payi. Dusri photo try karo.");
+    };
+    image.src = url;
+  }
+
+  drop.addEventListener("click", function () { fileInput.click(); });
+  drop.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+  });
+  fileInput.addEventListener("change", function () {
+    if (fileInput.files[0]) loadFile(fileInput.files[0]);
+    fileInput.value = "";
+  });
+  ["dragenter", "dragover"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("drag"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("drag"); });
+  });
+  drop.addEventListener("drop", function (e) {
+    var file = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) loadFile(file);
+  });
+
+  // Drag to position
+  var dragging = false, lastX = 0, lastY = 0;
+  canvas.addEventListener("pointerdown", function (e) {
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var rect = canvas.getBoundingClientRect();
+    var k = FRAME_W / rect.width;
+    offX += (e.clientX - lastX) * k;
+    offY += (e.clientY - lastY) * k;
+    lastX = e.clientX; lastY = e.clientY;
+    render();
+  });
+  ["pointerup", "pointercancel"].forEach(function (ev) {
+    canvas.addEventListener(ev, function () { dragging = false; });
+  });
+
+  zoom.addEventListener("input", function () {
+    zoomOut.textContent = zoom.value + "%";
+    scale = coverScale * (Number(zoom.value) / 100);
+    render();
+  });
+
+  document.querySelectorAll('input[name="bg"]').forEach(function (radio) {
+    radio.addEventListener("change", render);
+  });
+
+  document.getElementById("rotateBtn").addEventListener("click", function () {
+    if (!img) return;
+    rotation = (rotation + 90) % 360;
+    fitCover();
+    render();
+  });
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (!img) return;
+    fitCover();
+    render();
+  });
+
+  function download(canvasEl, filename) {
+    canvasEl.toBlob(function (blob) {
+      if (!blob) { showError("Download nahi ho paya. Dobara try karo."); return; }
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    }, "image/jpeg", 0.92);
+  }
+
+  function singlePhotoCanvas() {
+    var c = document.createElement("canvas");
+    c.width = PHOTO_W; c.height = PHOTO_H;
+    drawPhoto(c.getContext("2d"), PHOTO_W, PHOTO_H);
+    return c;
+  }
+
+  document.getElementById("singleBtn").addEventListener("click", function () {
+    if (!img) return;
+    download(singlePhotoCanvas(), "passport-photo-35x45.jpg");
+  });
+
+  document.getElementById("sheetBtn").addEventListener("click", function () {
+    if (!img) return;
+    var sheet = document.createElement("canvas");
+    sheet.width = SHEET_W; sheet.height = SHEET_H;
+    drawSheet(sheet.getContext("2d"), SHEET_W, SHEET_H);
+    download(sheet, "passport-photo-sheet-8.jpg");
+  });
+})();
+</script>
+</body>
+</html>

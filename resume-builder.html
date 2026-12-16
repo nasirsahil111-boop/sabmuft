@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Resume Builder Online — bina watermark | SabMuft</title>
+<meta name="description" content="Free resume builder online. Apna resume banao, 3 clean templates me se chuno aur PDF download karo — bina watermark, bina sign-up. Sab kuch aapke browser me hota hai.">
+<link rel="canonical" href="https://sabmuft.in/resume-builder">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Resume Builder Online — bina watermark | SabMuft">
+<meta property="og:description" content="Resume banao, template chuno, PDF download karo. Bilkul muft, bina watermark, bina sign-up.">
+<meta property="og:url" content="https://sabmuft.in/resume-builder">
+<meta property="og:site_name" content="SabMuft">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SabMuft Resume Builder","url":"https://sabmuft.in/resume-builder","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online resume builder with 3 templates and PDF download, no watermark, no sign-up."}
+</script>
+<style>
+  .tool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:900px){.tool-grid{grid-template-columns:1fr}}
+  .tpl-bar{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+  .tpl-btn{min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:650;cursor:pointer;color:var(--ink)}
+  .tpl-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  fieldset.entry{border:1px solid var(--line);border-radius:10px;padding:6px 14px 14px;margin:14px 0}
+  fieldset.entry legend{font-weight:700;padding:0 6px}
+  .entry-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .remove-btn{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);background:#fff;border-radius:9px;font:inherit;font-weight:650;color:var(--danger);cursor:pointer}
+  .hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{background:var(--accent-soft);color:var(--accent-dark);border:1px solid #ccfbf1;border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:600}
+  h2.form-sec{font-size:19px;margin:26px 0 2px}
+  h2.form-sec:first-of-type{margin-top:6px}
+  .preview-col{position:sticky;top:76px}
+  @media(max-width:900px){.preview-col{position:static}}
+  /* ---------- Resume sheet (A4 look) ---------- */
+  .sheet{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 22px rgba(15,40,35,.10);padding:38px 40px;min-height:720px;font-size:14.5px;line-height:1.5;color:#1c2420;overflow-wrap:break-word}
+  .sheet h2.r-name{margin:0;font-size:27px;letter-spacing:-.01em;line-height:1.15}
+  .sheet .r-role{margin:3px 0 0;font-size:16px;font-weight:650;color:var(--accent-dark)}
+  .sheet .r-contact{margin:8px 0 0;color:#44524b;font-size:13.5px}
+  .sheet .r-sec{margin-top:20px}
+  .sheet .r-sec>h3{margin:0 0 8px;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-dark);border-bottom:2px solid var(--accent);padding-bottom:4px}
+  .sheet .r-item{margin-bottom:12px}
+  .sheet .r-item-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .sheet .r-item-title{font-weight:700}
+  .sheet .r-item-sub{color:#44524b}
+  .sheet .r-period{color:#5b6b64;font-size:13px;white-space:nowrap}
+  .sheet p.r-text{margin:4px 0 0;white-space:pre-line}
+  .sheet ul.r-skills{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .sheet ul.r-skills li{border:1px solid #b9cdc6;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+  /* Classic */
+  .sheet.tpl-classic{text-align:left}
+  .sheet.tpl-classic .r-head{text-align:center;border-bottom:3px double #9db8b0;padding-bottom:14px}
+  .sheet.tpl-classic .r-sec>h3{color:#1c2420;border-bottom:1px solid #9db8b0}
+  .sheet.tpl-classic ul.r-skills li{border:0;padding:0;font-weight:400}
+  .sheet.tpl-classic ul.r-skills li:not(:last-child)::after{content:" •"}
+  /* Modern: teal sidebar-ish */
+  .sheet.tpl-modern{padding:0;display:grid;grid-template-columns:34% 66%;overflow:hidden}
+  .sheet.tpl-modern .r-side{background:#0f766e;color:#fff;padding:34px 24px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet.tpl-modern .r-main{padding:34px 30px}
+  .sheet.tpl-modern .r-side h2.r-name{color:#fff;font-size:24px}
+  .sheet.tpl-modern .r-side .r-role{color:#ccfbf1}
+  .sheet.tpl-modern .r-side .r-contact{color:#e6f7f3;white-space:pre-line}
+  .sheet.tpl-modern .r-side .r-sec>h3{color:#fff;border-bottom-color:rgba(255,255,255,.55)}
+  .sheet.tpl-modern .r-side ul.r-skills{flex-direction:column;gap:5px}
+  .sheet.tpl-modern .r-side ul.r-skills li{border:0;padding:0;font-weight:500}
+  @media(max-width:520px){.sheet.tpl-modern{grid-template-columns:1fr}.sheet{padding:26px 20px}.sheet.tpl-modern{padding:0}}
+  /* Minimal */
+  .sheet.tpl-minimal{font-size:14px}
+  .sheet.tpl-minimal h2.r-name{font-weight:600;font-size:24px}
+  .sheet.tpl-minimal .r-role{color:#5b6b64;font-weight:500}
+  .sheet.tpl-minimal .r-sec>h3{color:#5b6b64;border-bottom:1px solid var(--line);letter-spacing:.14em}
+  .sheet.tpl-minimal ul.r-skills li{border:0;padding:0;font-weight:400}
+  .sheet.tpl-minimal ul.r-skills li:not(:last-child)::after{content:","}
+  /* Smart summary helper */
+  .ai-box{border:1.5px solid #99d5cc;background:var(--accent-soft);border-radius:12px;padding:16px;margin:14px 0}
+  .ai-box h3{margin:0 0 4px;font-size:17px}
+  .ai-box .ai-note{color:var(--muted);font-size:14px;margin:0}
+  .ai-opt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+  .ai-opt p{margin:0 0 10px;font-size:15px}
+  .ai-opt .ai-tag{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dark)}
+  .tips{margin:12px 0 0;padding-left:20px;color:#33413a;font-size:14.5px}
+  .tips li{margin:4px 0}
+  .verb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .verb-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #99d5cc;background:#fff;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;color:var(--accent-dark)}
+  .verb-chip:hover{background:var(--accent-soft)}
+  @page{size:A4;margin:12mm}
+  @media print{
+    .page-head,.form-col,.faq-sec,.other-sec,.tpl-bar,.preview-actions{display:none!important}
+    .tool-grid{display:block}
+    .preview-col{position:static}
+    .sheet{border:0;box-shadow:none;border-radius:0;padding:0;min-height:0}
+    .sheet.tpl-modern{padding:0;min-height:262mm}
+  }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kya ye resume builder sach me free hai?", "acceptedAnswer": {"@type": "Answer", "text": "Haan, bilkul muft hai. Koi sign-up nahi, PDF par koi watermark nahi, aur kitni bhi baar download kar sakte ho."}}, {"@type": "Question", "name": "PDF kaise download karu?", "acceptedAnswer": {"@type": "Answer", "text": "“PDF Download karo” button dabao. Print window khulega — destination me “Save as PDF” select karke Save kar do. Resume A4 size me saaf print hoga."}}, {"@type": "Question", "name": "Mera data kahan jata hai?", "acceptedAnswer": {"@type": "Answer", "text": "Kahin nahi. Sab kuch aapke browser me hota hai — data server par nahi jata. Draft sirf aapke phone/computer ke browser me save hota hai taaki wapas aane par details mil jayein."}}, {"@type": "Question", "name": "Fresher hu, experience nahi hai — kya karu?", "acceptedAnswer": {"@type": "Answer", "text": "Koi baat nahi. Experience wala hissa khaali chhod do, wo resume me dikhega hi nahi. Education aur skills achhe se bharo, summary me apni strength likho."}}, {"@type": "Question", "name": "Kaunsa template chunu?", "acceptedAnswer": {"@type": "Answer", "text": "Bank, sarkari ya traditional job ke liye Classic. Private company aur sales/marketing role ke liye Modern achha lagta hai. Simple aur saaf chahiye to Minimal."}}]}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="SabMuft home">Sab<span>Muft</span></a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/background-remover">Background Remover</a>
+      <a href="/photo-enhancer">Photo Enhancer</a>
+      <a href="/resume-builder" aria-current="page">Resume Builder</a>
+      <a href="/gst-invoice-maker">GST Invoice</a>
+      <a href="/passport-photo-maker">Passport Photo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Resume Builder Free — bina watermark</h1>
+    <p>Apni details bharo, side me live preview dekho, template chuno aur PDF download karo. Koi sign-up nahi, koi watermark nahi — aur aapka data aapke browser se bahar nahi jata.</p>
+  </div>
+
+  <div class="panel">
+    <div class="tool-grid">
+      <!-- ===== Form ===== -->
+      <div class="form-col">
+        <div class="row" style="justify-content:space-between">
+          <strong>Template chuno</strong>
+          <button type="button" class="btn ghost small" id="clearBtn">Sample saaf karo</button>
+        </div>
+        <div class="tpl-bar" role="group" aria-label="Resume template">
+          <button type="button" class="tpl-btn" data-tpl="classic" aria-pressed="true">Classic</button>
+          <button type="button" class="tpl-btn" data-tpl="modern" aria-pressed="false">Modern</button>
+          <button type="button" class="tpl-btn" data-tpl="minimal" aria-pressed="false">Minimal</button>
+        </div>
+
+        <h2 class="form-sec">Aapki details</h2>
+        <label class="f" for="fName">Poora naam</label>
+        <input type="text" id="fName" autocomplete="name" placeholder="e.g. Rahul Sharma">
+        <div class="grid2">
+          <div>
+            <label class="f" for="fRole">Role / Title</label>
+            <input type="text" id="fRole" placeholder="e.g. Sales Executive">
+          </div>
+          <div>
+            <label class="f" for="fCity">City</label>
+            <input type="text" id="fCity" autocomplete="address-level2" placeholder="e.g. Indore, MP">
+          </div>
+          <div>
+            <label class="f" for="fPhone">Phone</label>
+            <input type="tel" id="fPhone" autocomplete="tel" placeholder="e.g. 98765 43210">
+          </div>
+          <div>
+            <label class="f" for="fEmail">Email</label>
+            <input type="email" id="fEmail" autocomplete="email" placeholder="e.g. rahul@gmail.com">
+          </div>
+        </div>
+        <label class="f" for="fSummary">Summary (2-3 line me apne baare me)</label>
+        <textarea id="fSummary" placeholder="e.g. 3 saal ka sales experience hai. Target time par poora karna aur customer se achha relation banana meri strength hai."></textarea>
+        <p class="hint" id="summaryHint"></p>
+
+        <div class="ai-box" aria-label="Smart summary suggestion">
+          <h3>Smart Summary Suggestion</h3>
+          <p class="ai-note">Summary likhne me dikkat hai? Apna field aur experience chuno — 3 ready summary ban jayengi, jo pasand aaye wo laga lo. Sach baat: ye internet wala AI nahi hai, aapke role aur skills se smart lines banti hain — data browser se bahar nahi jata.</p>
+          <div class="grid2">
+            <div>
+              <label class="f" for="aiField">Kaam ka field</label>
+              <select id="aiField">
+                <option value="sales">Sales / Dukaan</option>
+                <option value="support">Customer Support / Telecalling</option>
+                <option value="data">Data Entry / Computer Operator</option>
+                <option value="delivery">Delivery / Operations</option>
+                <option value="accounts">Accounts / Tally</option>
+                <option value="marketing">Marketing / Social Media</option>
+                <option value="teaching">Teaching / Coaching</option>
+                <option value="it">IT / Software</option>
+                <option value="health">Healthcare / Pharmacy</option>
+                <option value="general">General / Fresher</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="aiLevel">Experience kitna hai?</label>
+              <select id="aiLevel">
+                <option value="fresher">Fresher (abhi shuruaat)</option>
+                <option value="0-1">0–1 saal</option>
+                <option value="1-3" selected>1–3 saal</option>
+                <option value="3-5">3–5 saal</option>
+                <option value="5+">5 saal se zyada</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <button type="button" class="btn" id="aiGenBtn">3 Summary banao</button>
+          </div>
+          <div id="aiOptions" aria-live="polite"></div>
+          <h3 style="margin-top:18px">Resume behtar karne ke suggestion</h3>
+          <ul class="tips" id="resumeTips"></ul>
+          <p class="hint" style="margin-top:12px">Summary me ye shabd use karo — tap karne par summary me jud jayega:</p>
+          <div class="verb-chips" id="verbChips"></div>
+        </div>
+
+        <h2 class="form-sec">Experience</h2>
+        <div id="expList"></div>
+        <button type="button" class="btn ghost small" id="addExpBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Experience jodo
+        </button>
+
+        <h2 class="form-sec">Education</h2>
+        <div id="eduList"></div>
+        <button type="button" class="btn ghost small" id="addEduBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Education jodo
+        </button>
+
+        <h2 class="form-sec">Skills</h2>
+        <label class="f" for="fSkills">Skills — comma (,) laga kar likho</label>
+        <input type="text" id="fSkills" placeholder="e.g. Excel, Tally, Customer handling, Hindi, English">
+        <div class="chips" id="skillChips" aria-live="polite"></div>
+        <p class="hint">Draft apne aap isi browser me save ho jata hai — page band karke wapas aaoge to details mil jayengi.</p>
+      </div>
+
+      <!-- ===== Preview ===== -->
+      <div class="preview-col">
+        <div class="row preview-actions" style="justify-content:space-between;margin-bottom:12px">
+          <strong>Live preview</strong>
+          <button type="button" class="btn" id="downloadBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            PDF Download karo
+          </button>
+        </div>
+        <p class="hint preview-actions" style="margin:0 0 12px">Print window khulega — wahan destination me <strong>“Save as PDF”</strong> chuno. Sirf resume print hoga, poora page nahi.</p>
+        <div class="sheet tpl-classic" id="resumeSheet" aria-label="Resume preview"></div>
+      </div>
+    </div>
+    <div class="mobile-download-bar">
+      <button type="button" class="btn" id="downloadBtnMobile">PDF Download karo</button>
+    </div>
+  </div>
+
+  <section class="block faq-sec" aria-labelledby="faqH">
+    <h2 id="faqH">Aksar puche jaane wale sawaal</h2>
+    <div class="faq">
+      <details>
+        <summary>Kya ye resume builder sach me free hai?</summary>
+        <p>Haan, bilkul muft hai. Koi sign-up nahi, PDF par koi watermark nahi, aur kitni bhi baar download kar sakte ho.</p>
+      </details>
+      <details>
+        <summary>PDF kaise download karu?</summary>
+        <p>“PDF Download karo” button dabao. Print window khulega — destination me “Save as PDF” select karke Save kar do. Resume A4 size me saaf print hoga.</p>
+      </details>
+      <details>
+        <summary>Mera data kahan jata hai?</summary>
+        <p>Kahin nahi. Sab kuch aapke browser me hota hai — data server par nahi jata. Draft sirf aapke phone/computer ke browser me save hota hai taaki wapas aane par details mil jayein.</p>
+      </details>
+      <details>
+        <summary>Fresher hu, experience nahi hai — kya karu?</summary>
+        <p>Koi baat nahi. Experience wala hissa khaali chhod do, wo resume me dikhega hi nahi. Education aur skills achhe se bharo, summary me apni strength likho.</p>
+      </details>
+      <details>
+        <summary>Kaunsa template chunu?</summary>
+        <p>Bank, sarkari ya traditional job ke liye Classic. Private company aur sales/marketing role ke liye Modern achha lagta hai. Simple aur saaf chahiye to Minimal.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="block other-sec" aria-labelledby="otherH">
+    <h2 id="otherH">Aur free tools</h2>
+    <div class="other-tools">
+      <a href="/background-remover">Background Remover</a>
+      <a href="/photo-enhancer">Photo Enhancer</a>
+      <a href="/gst-invoice-maker">GST Invoice Maker</a>
+      <a href="/passport-photo-maker">Passport Photo</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/background-remover">Background Remover</a>
+      <a href="/photo-enhancer">Photo Enhancer</a>
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/gst-invoice-maker">GST Invoice</a>
+      <a href="/passport-photo-maker">Passport Photo</a>
+    </nav>
+    <p><strong>SabMuft</strong> — Sab tools, bilkul muft.<br>
+    Sab kuch aapke browser me hota hai — data server par nahi jata.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var LS_KEY = "sabmuft-resume-draft-v1";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  var sample = {
+    template:"classic",
+    name:"Rahul Sharma", role:"Sales Executive", phone:"98765 43210",
+    email:"rahul.sharma@gmail.com", city:"Indore, MP",
+    summary:"3 saal ka sales aur customer handling experience hai. Monthly target time par poora karna aur customer ke saath lamba relation banana meri strength hai.",
+    skills:"Customer handling, Excel, Tally Prime, WhatsApp Business, Hindi, English",
+    experience:[
+      {role:"Sales Executive", company:"Sharma Traders, Indore", period:"2023 – Abhi tak",
+       desc:"Roz 40+ customers ko handle karta hu.\nMonthly sales target lagatar 3 mahine se 110% poora kiya."},
+      {role:"Counter Sales Staff", company:"City Electronics", period:"2022 – 2023",
+       desc:"Billing, stock check aur customer queries ka kaam sambhala."}
+    ],
+    education:[
+      {course:"B.Com", institute:"DAVV University, Indore", period:"2019 – 2022", desc:"First division se pass."},
+      {course:"12th (Commerce)", institute:"Govt. Higher Secondary School", period:"2019", desc:""}
+    ]
+  };
+  var blank = {template:"classic",name:"",role:"",phone:"",email:"",city:"",summary:"",skills:"",
+    experience:[{role:"",company:"",period:"",desc:""}],
+    education:[{course:"",institute:"",period:"",desc:""}]};
+
+  var state = load() || JSON.parse(JSON.stringify(sample));
+
+  function load(){
+    try{ var raw = localStorage.getItem(LS_KEY); if(!raw) return null;
+      var d = JSON.parse(raw); if(!d || typeof d!=="object") return null; return d;
+    }catch(e){ return null; }
+  }
+  var saveTimer=null;
+  function save(){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(function(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} },250);
+  }
+
+  /* ---------- Repeatable entries ---------- */
+  function entryFieldset(kind, idx, item){
+    var fs=document.createElement("fieldset"); fs.className="entry";
+    var isExp = kind==="experience";
+    fs.innerHTML =
+      '<legend>'+(isExp?"Experience ":"Education ")+(idx+1)+'</legend>'+
+      '<div class="entry-head"><span></span>'+
+      '<button type="button" class="remove-btn" aria-label="'+(isExp?"Experience":"Education")+' '+(idx+1)+' hatao">Hatao</button></div>'+
+      '<div class="grid2"><div>'+
+        '<label class="f">'+(isExp?"Role / Post":"Course / Degree")+'</label>'+
+        '<input type="text" data-k="'+(isExp?"role":"course")+'" placeholder="'+(isExp?"e.g. Sales Executive":"e.g. B.Com")+'">'+
+      '</div><div>'+
+        '<label class="f">'+(isExp?"Company":"School / College")+'</label>'+
+        '<input type="text" data-k="'+(isExp?"company":"institute")+'" placeholder="'+(isExp?"e.g. Sharma Traders":"e.g. DAVV University")+'">'+
+      '</div></div>'+
+      '<label class="f">Samay (period)</label>'+
+      '<input type="text" data-k="period" placeholder="e.g. 2023 – Abhi tak">'+
+      '<label class="f">'+(isExp?"Kaam ki details":"Details (optional)")+'</label>'+
+      '<textarea data-k="desc" placeholder="'+(isExp?"Har line me ek kaam likho":"e.g. First division")+'"></textarea>';
+    fs.querySelectorAll("[data-k]").forEach(function(inp){
+      inp.value = item[inp.getAttribute("data-k")] || "";
+      inp.setAttribute("aria-label",(isExp?"Experience ":"Education ")+(idx+1)+" "+inp.getAttribute("data-k"));
+      inp.addEventListener("input",function(){
+        state[kind][idx][inp.getAttribute("data-k")] = inp.value; render(); save();
+      });
+    });
+    fs.querySelector(".remove-btn").addEventListener("click",function(){
+      state[kind].splice(idx,1);
+      if(!state[kind].length) state[kind].push(isExp?{role:"",company:"",period:"",desc:""}:{course:"",institute:"",period:"",desc:""});
+      buildEntries(); render(); save();
+    });
+    return fs;
+  }
+  function buildEntries(){
+    var exp=$("expList"), edu=$("eduList"); exp.innerHTML=""; edu.innerHTML="";
+    state.experience.forEach(function(it,i){ exp.appendChild(entryFieldset("experience",i,it)); });
+    state.education.forEach(function(it,i){ edu.appendChild(entryFieldset("education",i,it)); });
+  }
+  $("addExpBtn").addEventListener("click",function(){
+    state.experience.push({role:"",company:"",period:"",desc:""}); buildEntries(); save();
+  });
+  $("addEduBtn").addEventListener("click",function(){
+    state.education.push({course:"",institute:"",period:"",desc:""}); buildEntries(); save();
+  });
+
+  /* ---------- Top fields ---------- */
+  var fields={fName:"name",fRole:"role",fPhone:"phone",fEmail:"email",fCity:"city",fSummary:"summary",fSkills:"skills"};
+  Object.keys(fields).forEach(function(id){
+    $(id).addEventListener("input",function(){ state[fields[id]]=$(id).value; render(); save(); });
+  });
+  function fillForm(){
+    Object.keys(fields).forEach(function(id){ $(id).value = state[fields[id]]||""; });
+    document.querySelectorAll(".tpl-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-tpl")===state.template ? "true":"false");
+    });
+    buildEntries();
+  }
+  document.querySelectorAll(".tpl-btn").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.template=b.getAttribute("data-tpl"); fillForm(); render(); save();
+    });
+  });
+  $("clearBtn").addEventListener("click",function(){
+    var tpl=state.template;
+    state=JSON.parse(JSON.stringify(blank)); state.template=tpl;
+    fillForm(); render(); save(); $("fName").focus();
+  });
+  $("downloadBtn").addEventListener("click",function(){ window.print(); });
+
+  /* ---------- Preview render ---------- */
+  function skillsList(){
+    return (state.skills||"").split(",").map(function(s){return s.trim();}).filter(Boolean);
+  }
+  function secExperience(){
+    var items=state.experience.filter(function(e){return e.role||e.company||e.desc;});
+    if(!items.length) return "";
+    return '<div class="r-sec"><h3>Experience</h3>'+items.map(function(e){
+      return '<div class="r-item"><div class="r-item-top"><span class="r-item-title">'+esc(e.role)+
+        (e.company?' <span class="r-item-sub">— '+esc(e.company)+'</span>':"")+'</span>'+
+        (e.period?'<span class="r-period">'+esc(e.period)+'</span>':"")+'</div>'+
+        (e.desc?'<p class="r-text">'+esc(e.desc)+'</p>':"")+'</div>';
+    }).join("")+'</div>';
+  }
+  function secEducation(){
+    var items=state.education.filter(function(e){return e.course||e.institute||e.desc;});
+    if(!items.length) return "";
+    return '<div class="r-sec"><h3>Education</h3>'+items.map(function(e){
+      return '<div class="r-item"><div class="r-item-top"><span class="r-item-title">'+esc(e.course)+
+        (e.institute?' <span class="r-item-sub">— '+esc(e.institute)+'</span>':"")+'</span>'+
+        (e.period?'<span class="r-period">'+esc(e.period)+'</span>':"")+'</div>'+
+        (e.desc?'<p class="r-text">'+esc(e.desc)+'</p>':"")+'</div>';
+    }).join("")+'</div>';
+  }
+  function secSkills(){
+    var sk=skillsList(); if(!sk.length) return "";
+    return '<div class="r-sec"><h3>Skills</h3><ul class="r-skills">'+
+      sk.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ul></div>';
+  }
+  function secSummary(){
+    return state.summary ? '<div class="r-sec"><h3>Summary</h3><p class="r-text">'+esc(state.summary)+'</p></div>' : "";
+  }
+  function contactLine(sep){
+    return [state.phone,state.email,state.city].filter(Boolean).map(esc).join(sep);
+  }
+  function render(){
+    var sheet=$("resumeSheet");
+    sheet.className="sheet tpl-"+state.template;
+    var name=esc(state.name)||"Aapka Naam";
+    var role=state.role?'<p class="r-role">'+esc(state.role)+'</p>':"";
+    if(state.template==="modern"){
+      sheet.innerHTML=
+        '<div class="r-side"><h2 class="r-name">'+name+'</h2>'+role+
+          (contactLine("\n")?'<div class="r-sec"><h3>Contact</h3><p class="r-contact">'+contactLine("\n")+'</p></div>':"")+
+          secSkills()+'</div>'+
+        '<div class="r-main">'+secSummary()+secExperience()+secEducation()+'</div>';
+    }else{
+      sheet.innerHTML=
+        '<div class="r-head"><h2 class="r-name">'+name+'</h2>'+role+
+          (contactLine(" &nbsp;|&nbsp; ")?'<p class="r-contact">'+contactLine(" &nbsp;|&nbsp; ")+'</p>':"")+'</div>'+
+        secSummary()+secExperience()+secEducation()+secSkills();
+    }
+    $("skillChips").innerHTML=skillsList().map(function(s){return '<span class="chip">'+esc(s)+'</span>';}).join("");
+  }
+
+  /* ---------- Smart summary helper (template-based, browser-side) ---------- */
+  var FIELDS={
+    sales:{label:"Sales",strength:"customer handling, target poora karna aur lamba customer relation banana",
+      work:"customers ko sahi product samjhana, billing aur follow-up",
+      result:"monthly sales target time par poora karne ka record"},
+    support:{label:"Customer Support",strength:"customer ki problem shaanti se sunna aur jaldi solution dena",
+      work:"call/chat par queries solve karna aur complaint follow-up",
+      result:"customer satisfaction banaye rakhne ka record"},
+    data:{label:"Data Entry / Computer Operator",strength:"fast aur sahi typing, Excel me saaf kaam",
+      work:"data entry, records maintain karna aur reports banana",
+      result:"bina galti ke time par kaam poora karne ka record"},
+    delivery:{label:"Delivery / Operations",strength:"time par delivery, route ki achhi jaankari aur zimmedari se kaam",
+      work:"order pickup-drop, cash/UPI collection aur customer coordination",
+      result:"roz ke orders time par poora karne ka record"},
+    accounts:{label:"Accounts",strength:"Tally me billing, GST entries aur hisaab me safai",
+      work:"invoice banana, payment follow-up aur daily accounts maintain karna",
+      result:"hisaab bina galti ke maintain karne ka record"},
+    marketing:{label:"Marketing",strength:"social media content, customer tak pahunch banana aur naye ideas",
+      work:"posts/reels banana, WhatsApp broadcast aur campaign chalana",
+      result:"page reach aur enquiries badhane ka record"},
+    teaching:{label:"Teaching",strength:"bachho ko aasan bhasha me samjhana aur regular test lena",
+      work:"lesson plan banana, doubt clear karna aur parents ko progress batana",
+      result:"students ke marks me sudhaar lane ka record"},
+    it:{label:"IT / Software",strength:"problem solving, saaf code aur nayi technology jaldi seekhna",
+      work:"website/app banana, bug fix karna aur team ke saath kaam karna",
+      result:"project time par deliver karne ka record"},
+    health:{label:"Healthcare",strength:"patient ki dekhbhal, dawai ki jaankari aur safai ka dhyaan",
+      work:"patient support, records maintain karna aur doctor ki madad",
+      result:"zimmedari aur dhyaan se kaam karne ka record"},
+    general:{label:"",strength:"mehnat, time ki pabandi aur jaldi seekhne ki aadat",
+      work:"team ke saath milkar kaam karna aur zimmedari lena",
+      result:"diya gaya kaam time par poora karne ka record"}
+  };
+  var LEVELS={
+    "fresher":{exp:"Fresher hu, lekin seekhne ki poori lagan hai",expEn:"Motivated fresher",years:""},
+    "0-1":{exp:"1 saal tak ka experience hai",expEn:"Professional with up to 1 year of experience",years:"1 saal"},
+    "1-3":{exp:"1–3 saal ka experience hai",expEn:"Professional with 1–3 years of experience",years:"2 saal"},
+    "3-5":{exp:"3–5 saal ka experience hai",expEn:"Experienced professional with 3–5 years of experience",years:"4 saal"},
+    "5+":{exp:"5 saal se zyada ka experience hai",expEn:"Seasoned professional with 5+ years of experience",years:"5+ saal"}
+  };
+  function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+  function genSummaries(){
+    var f=FIELDS[$("aiField").value]||FIELDS.general;
+    var lv=LEVELS[$("aiLevel").value]||LEVELS["1-3"];
+    var role=(state.role||"").trim()||f.label||"Professional";
+    var sk=skillsList().slice(0,3);
+    var skText=sk.length?sk.join(", "):"";
+    var city=(state.city||"").trim();
+    var opts=[];
+    // 1. Professional (English)
+    opts.push({tag:"Professional",text:
+      lv.expEn+" as "+role+(skText?" with skills in "+skText:"")+
+      ". Known for "+f.strength+". Looking for an opportunity"+(city?" in "+city:"")+
+      " to grow with the organisation and deliver consistent results."});
+    // 2. Result-focused (Hinglish)
+    opts.push({tag:"Result par focus",text:
+      role+" ke roop me "+lv.exp+". "+cap(f.work)+" mera roz ka kaam hai, aur "+
+      f.result+" hai."+(skText?" Skills: "+skText+".":"")+
+      " Zimmedari ke saath kaam karna aur team ko support karna meri pehchan hai."});
+    // 3. Simple & short
+    opts.push({tag:"Simple aur chhota",text:
+      (lv.years?lv.years+" ka ":"")+(f.label?f.label+" ":"")+"experience"+(lv.years?" hai":" — fresher, seekhne ke liye taiyaar")+
+      ". "+cap(f.strength)+" meri strength hai."+(skText?" "+skText+" aata hai.":"")+
+      " Achhi company me lambe samay tak kaam karke aage badhna chahta/chahti hu."});
+    return opts;
+  }
+  $("aiGenBtn").addEventListener("click",function(){
+    var box=$("aiOptions"); box.innerHTML="";
+    genSummaries().forEach(function(o){
+      var div=document.createElement("div"); div.className="ai-opt";
+      var tag=document.createElement("span"); tag.className="ai-tag"; tag.textContent=o.tag;
+      var p=document.createElement("p"); p.textContent=o.text;
+      var btn=document.createElement("button"); btn.type="button"; btn.className="btn ghost small";
+      btn.textContent="Ye summary lagao";
+      btn.setAttribute("aria-label",o.tag+" summary resume me lagao");
+      btn.addEventListener("click",function(){
+        state.summary=o.text; $("fSummary").value=o.text; render(); save();
+        $("fSummary").scrollIntoView({behavior:"smooth",block:"center"});
+      });
+      div.appendChild(tag); div.appendChild(p); div.appendChild(btn);
+      box.appendChild(div);
+    });
+  });
+  // Role dekh kar field apne aap chuno (sirf pehli baar, user badal sakta hai)
+  (function guessField(){
+    var r=(state.role||"").toLowerCase();
+    var map=[["sales","sales"],["support","support"],["telecall","support"],["data","data"],
+      ["computer","data"],["delivery","delivery"],["operation","delivery"],["account","accounts"],
+      ["tally","accounts"],["market","marketing"],["teacher","teaching"],["teach","teaching"],
+      ["software","it"],["developer","it"],["nurse","health"],["pharma","health"]];
+    for(var i=0;i<map.length;i++){ if(r.indexOf(map[i][0])>-1){ $("aiField").value=map[i][1]; break; } }
+  })();
+  var VERBS=["Target poora kiya","Customers handle kiye","Team ko support kiya","Time par kaam diya",
+    "Sales badhayi","Problem solve ki","Records maintain kiye","Naya kaam seekha"];
+  VERBS.forEach(function(v){
+    var b=document.createElement("button"); b.type="button"; b.className="verb-chip"; b.textContent=v;
+    b.setAttribute("aria-label","Summary me jodo: "+v);
+    b.addEventListener("click",function(){
+      var cur=state.summary||"";
+      state.summary=(cur?cur.replace(/\s+$/,"")+" ":"")+v+".";
+      $("fSummary").value=state.summary; render(); save();
+    });
+    $("verbChips").appendChild(b);
+  });
+  function updateTips(){
+    var tips=[];
+    if(!state.phone) tips.push("Phone number dalo — bina number ke company call kaise karegi?");
+    if(!state.email) tips.push("Email dalo, zyadatar company resume email par maangti hai.");
+    if(!state.city) tips.push("City likho, taaki paas ki naukri ke liye chune jao.");
+    if(!state.summary) tips.push("Summary khaali hai — upar Smart Summary se 1 click me bhar lo.");
+    else if(state.summary.length<80) tips.push("Summary thodi chhoti hai — 2–3 line (lagbhag 200 akshar) best rehti hai.");
+    else if(state.summary.length>420) tips.push("Summary lambi ho gayi hai — 2–3 line me rakho, baaki details neeche aati hain.");
+    if(skillsList().length<3) tips.push("Kam se kam 4–5 skills likho (comma laga kar) — jaise Excel, Tally, Hindi, English.");
+    var hasExp=state.experience.some(function(e){return e.role||e.company;});
+    if(!hasExp) tips.push("Experience nahi hai to koi baat nahi — Education aur Skills achhe se bharo, internship/part-time bhi likh sakte ho.");
+    else if(!state.experience.some(function(e){return /\d/.test(e.desc||"");}))
+      tips.push("Experience me number likho — jaise 'roz 40 customer', 'target 110% poora kiya'. Number wali line zyada asar karti hai.");
+    var hasEdu=state.education.some(function(e){return e.course||e.institute;});
+    if(!hasEdu) tips.push("Education zaroor bharo — 10th/12th/degree jo bhi hai.");
+    if(!tips.length) tips.push("Resume lagbhag taiyaar hai. PDF download karke ek baar khud padh lo — naam, number aur spelling check kar lena.");
+    $("resumeTips").innerHTML=tips.map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
+    var n=(state.summary||"").length;
+    $("summaryHint").textContent=n?("Summary: "+n+" akshar"+(n>=80&&n<=420?" — sahi lambai hai.":" — 80–420 akshar best rehta hai.")):"";
+  }
+  var baseRender=render;
+  render=function(){ baseRender(); updateTips(); };
+  $("downloadBtnMobile").addEventListener("click",function(){ window.print(); });
+
+  fillForm(); render();
+})();
+</script>
+</body>
+</html>

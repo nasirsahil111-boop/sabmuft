@@ -1,0 +1,21 @@
+# SabMuft
+
+> SabMuft (sabmuft.in) is a free online tools website for India. Tagline: "Sab tools, bilkul muft" (all tools, completely free). Every tool is free with no sign-up, no watermark and no usage limits. All processing happens in the user's browser — photos and personal data are never uploaded to a server. The site interface is in Hinglish (Hindi written in Roman script) mixed with English, aimed at everyday users in India.
+
+## Tools
+
+- [Background Remover](https://sabmuft.in/background-remover): Remove the background from a photo in the browser and download a transparent PNG, or apply a white/custom colour background. Large photos are auto-compressed to 1600px for speed. Free, no watermark, no sign-up.
+- [Photo Enhancer](https://sabmuft.in/photo-enhancer): Enhance a dull or blurry photo — brightness, contrast, saturation and sharpness sliders, one-click Auto Enhance, before/after compare and optional 2x upscale. Download as JPG or PNG. Free, no watermark.
+- [Resume Builder](https://sabmuft.in/resume-builder): Build a clean resume with 3 templates (Classic, Modern, Minimal), live preview, a smart summary suggestion helper and PDF download via print. Draft auto-saves in the browser. Free, no watermark, no sign-up.
+- [GST Invoice Maker](https://sabmuft.in/gst-invoice-maker): Create a GST tax invoice for a shop or business with CGST+SGST or IGST auto-calculation, HSN codes, amount in words (Indian lakh/crore system), 3 invoice designs (Classic, Modern Teal, Minimal) and PDF download/print. Free, no watermark.
+- [Passport Photo Maker](https://sabmuft.in/passport-photo-maker): Make a 35x45mm Indian passport-size photo from any photo — drag/zoom/rotate to frame the face, live preview of an 8-photo 6x4 inch print sheet, and download the print sheet or a single photo. Free, no watermark.
+
+## Key facts
+
+- Price: completely free; the site plans to earn from ads later, tools stay free.
+- Privacy: photos and details never leave the user's device; everything runs client-side in the browser.
+- No account, email or mobile number is required for any tool.
+- Downloads carry no SabMuft watermark or logo.
+- Works on mobile browsers; no app download needed.
+- Homepage: https://sabmuft.in/
+- Sitemap: https://sabmuft.in/sitemap.xml

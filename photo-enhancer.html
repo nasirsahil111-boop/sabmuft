@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo Enhancer Free — bina watermark | SabMuft</title>
+<meta name="description" content="Photo ko free me enhance karo — brightness, contrast, color aur sharpness badhao, 2x bada karo, bina watermark. Sab kuch browser me hota hai, photo server par nahi jati.">
+<link rel="canonical" href="https://sabmuft.in/photo-enhancer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SabMuft">
+<meta property="og:title" content="Photo Enhancer Free — bina watermark | SabMuft">
+<meta property="og:description" content="Dhundli ya feeki photo ko saaf aur chamkadar banao — free, bina watermark, bina upload.">
+<meta property="og:url" content="https://sabmuft.in/photo-enhancer">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.controls{margin:18px 0}
+.toggle-row{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer;margin:14px 0}
+.toggle-row input{width:22px;height:22px;accent-color:var(--accent)}
+.preview-box{margin:16px 0}
+.preview-box figure{margin:0}
+.preview-box figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.status{color:var(--muted);font-size:15px;min-height:24px;margin:8px 0}
+[hidden]{display:none!important}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SabMuft Photo Enhancer","url":"https://sabmuft.in/photo-enhancer","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","inLanguage":["hi","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free photo enhancer — brightness, contrast, saturation, sharpness aur 2x upscale, sab browser me, bina watermark."}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kya ye sach me free hai? Watermark aayega kya?", "acceptedAnswer": {"@type": "Answer", "text": "Haan, bilkul free hai, koi watermark nahi, koi signup nahi. Jitni photo chaho enhance karo."}}, {"@type": "Question", "name": "Meri photo kisi server par jati hai kya?", "acceptedAnswer": {"@type": "Answer", "text": "Nahi. Saara kaam aapke browser ke andar hota hai. Photo upload hi nahi hoti, isliye net band ho tab bhi tool chalta hai (page khulne ke baad)."}}, {"@type": "Question", "name": "Auto Enhance kya karta hai?", "acceptedAnswer": {"@type": "Answer", "text": "Auto Enhance photo ki roshni ko padh kar (histogram dekh kar) andhere aur ujale hisse ko balance karta hai, phir halka contrast, color aur sharpness badha deta hai. Pasand na aaye to slider se khud badal sakte ho, ya Reset dabao."}}, {"@type": "Question", "name": "2x upscale se photo sach me saaf ho jayegi?", "acceptedAnswer": {"@type": "Answer", "text": "2x se photo ka size dugna ho jata hai aur kinare smooth rehte hain — print ya badi screen ke liye kaam ka hai. Lekin jo detail photo me hai hi nahi, woh nayi nahi ban sakti; bahut dhundli photo 2x par bhi dhundli hi rahegi, bas badi ho jayegi."}}, {"@type": "Question", "name": "JPG download karun ya PNG?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp/Instagram par bhejne ke liye JPG best hai — file chhoti hoti hai. Print ya editing ke liye PNG lo — quality sabse achhi, lekin file badi hogi."}}]}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="SabMuft home">Sab<span>Muft</span></a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/background-remover">Background Remover</a>
+      <a href="/photo-enhancer" aria-current="page">Photo Enhancer</a>
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/gst-invoice-maker">GST Invoice</a>
+      <a href="/passport-photo-maker">Passport Photo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Photo Enhancer Free — bina watermark</h1>
+    <p>Feeki, andheri ya dhundli photo ko saaf karo — brightness, contrast, color aur sharpness apne hisaab se set karo, ya ek click me Auto Enhance dabao. Photo 2x badi bhi kar sakte ho. Sab kuch aapke browser me hota hai — photo server par nahi jati.</p>
+  </div>
+
+  <section class="panel" aria-label="Photo enhancer tool">
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="Photo choose karo ya yahan drop karo">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4V2"/><path d="M15 10V8"/><path d="M11.5 6.5h-2"/><path d="M20.5 6.5h-2"/><path d="m17.8 4.2 1.4-1.4"/><path d="m17.8 8.8 1.4 1.4"/><path d="M3 21h13"/><path d="M5 21V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12"/></svg>
+      <p><strong>Photo yahan drop karo</strong> ya tap karke choose karo</p>
+      <p>JPG, PNG, WebP — photo aapke phone/computer se bahar nahi jati</p>
+    </div>
+    <input type="file" id="file" accept="image/*" class="sr-only" aria-label="Photo file choose karo">
+
+    <div class="msg err" id="errMsg" role="alert"></div>
+    <div class="msg ok" id="okMsg" role="status"></div>
+
+    <div id="toolBox" hidden>
+      <div class="preview-box">
+        <figure>
+          <canvas class="preview" id="canvas" aria-label="Enhanced photo preview"></canvas>
+          <figcaption id="info"></figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="autoBtn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3Z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg>
+          Auto Enhance
+        </button>
+        <button class="btn ghost" id="compareBtn" type="button" aria-pressed="false">Original Dekho</button>
+        <button class="btn ghost" id="resetBtn" type="button">Reset</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <div class="controls">
+        <div class="slider-row">
+          <label for="brightness">Brightness</label>
+          <input type="range" id="brightness" min="-100" max="100" value="0" step="1" aria-label="Brightness">
+          <output id="brightnessOut" for="brightness">0</output>
+        </div>
+        <div class="slider-row">
+          <label for="contrast">Contrast</label>
+          <input type="range" id="contrast" min="-100" max="100" value="0" step="1" aria-label="Contrast">
+          <output id="contrastOut" for="contrast">0</output>
+        </div>
+        <div class="slider-row">
+          <label for="saturation">Color (Saturation)</label>
+          <input type="range" id="saturation" min="-100" max="100" value="0" step="1" aria-label="Saturation">
+          <output id="saturationOut" for="saturation">0</output>
+        </div>
+        <div class="slider-row">
+          <label for="sharpness">Sharpness</label>
+          <input type="range" id="sharpness" min="0" max="100" value="0" step="1" aria-label="Sharpness">
+          <output id="sharpnessOut" for="sharpness">0</output>
+        </div>
+        <label class="toggle-row" for="upscale">
+          <input type="checkbox" id="upscale">
+          Photo 2x badi karo (upscale)
+        </label>
+      </div>
+
+      <div class="row sticky-actions">
+        <button class="btn" id="downloadJpg" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          JPG Download
+        </button>
+        <button class="btn ghost" id="downloadPng" type="button">PNG Download</button>
+      </div>
+      <p class="status">Note: bahut badi photo (3000px se zyada lambi side) ko browser ki speed ke liye 3000px tak chhota karke process kiya jata hai. 2x on karne par download usse dugna size ka hoga.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Kaise use karein">
+    <h2>Kaise use karein — 3 step</h2>
+    <div class="steps">
+      <div class="step"><b class="num">1</b><p><strong>Photo choose karo</strong> — gallery se ya drag-drop karke.</p></div>
+      <div class="step"><b class="num">2</b><p><strong>Auto Enhance dabao</strong> ya slider ghuma kar apne hisaab se set karo. "Original Dekho" se pehle-baad compare karo.</p></div>
+      <div class="step"><b class="num">3</b><p><strong>Download karo</strong> — JPG (chhoti file) ya PNG (best quality).</p></div>
+    </div>
+  </section>
+
+  <section class="block faq" aria-label="Aksar puche jane wale sawal">
+    <h2>Sawal Jawab (FAQ)</h2>
+    <details>
+      <summary>Kya ye sach me free hai? Watermark aayega kya?</summary>
+      <p>Haan, bilkul free hai, koi watermark nahi, koi signup nahi. Jitni photo chaho enhance karo.</p>
+    </details>
+    <details>
+      <summary>Meri photo kisi server par jati hai kya?</summary>
+      <p>Nahi. Saara kaam aapke browser ke andar hota hai. Photo upload hi nahi hoti, isliye net band ho tab bhi tool chalta hai (page khulne ke baad).</p>
+    </details>
+    <details>
+      <summary>Auto Enhance kya karta hai?</summary>
+      <p>Auto Enhance photo ki roshni ko padh kar (histogram dekh kar) andhere aur ujale hisse ko balance karta hai, phir halka contrast, color aur sharpness badha deta hai. Pasand na aaye to slider se khud badal sakte ho, ya Reset dabao.</p>
+    </details>
+    <details>
+      <summary>2x upscale se photo sach me saaf ho jayegi?</summary>
+      <p>2x se photo ka size dugna ho jata hai aur kinare smooth rehte hain — print ya badi screen ke liye kaam ka hai. Lekin jo detail photo me hai hi nahi, woh nayi nahi ban sakti; bahut dhundli photo 2x par bhi dhundli hi rahegi, bas badi ho jayegi.</p>
+    </details>
+    <details>
+      <summary>JPG download karun ya PNG?</summary>
+      <p>WhatsApp/Instagram par bhejne ke liye JPG best hai — file chhoti hoti hai. Print ya editing ke liye PNG lo — quality sabse achhi, lekin file badi hogi.</p>
+    </details>
+  </section>
+
+  <section class="block" aria-label="Dusre free tools">
+    <h2>Dusre free tools bhi try karo</h2>
+    <div class="other-tools">
+      <a href="/background-remover">Background Remover</a>
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/gst-invoice-maker">GST Invoice</a>
+      <a href="/passport-photo-maker">Passport Photo</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/background-remover">Background Remover</a>
+      <a href="/photo-enhancer">Photo Enhancer</a>
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/gst-invoice-maker">GST Invoice</a>
+      <a href="/passport-photo-maker">Passport Photo</a>
+    </nav>
+    <p><strong>SabMuft</strong> — Sab tools, bilkul muft.</p>
+    <p>Sab kuch aapke browser me hota hai — photo server par nahi jati.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var MAX_SIDE = 3000;
+  var $ = function (id) { return document.getElementById(id); };
+  var drop = $('drop'), fileInput = $('file'), toolBox = $('toolBox'), canvas = $('canvas'),
+    info = $('info'), status = $('status'), errMsg = $('errMsg'), okMsg = $('okMsg'),
+    autoBtn = $('autoBtn'), compareBtn = $('compareBtn'), resetBtn = $('resetBtn'),
+    upscale = $('upscale');
+  var sliders = {
+    brightness: $('brightness'), contrast: $('contrast'),
+    saturation: $('saturation'), sharpness: $('sharpness')
+  };
+  var outputs = {
+    brightness: $('brightnessOut'), contrast: $('contrastOut'),
+    saturation: $('saturationOut'), sharpness: $('sharpnessOut')
+  };
+
+  var sourceCanvas = null;   // capped original
+  var fileName = 'photo';
+  var origW = 0, origH = 0;
+  var stretch = null;        // {lo, hi} histogram stretch from Auto Enhance
+  var showOriginal = false;
+  var rafPending = false;
+
+  function showErr(t) { errMsg.textContent = t; errMsg.classList.add('show'); }
+  function clearMsgs() { errMsg.classList.remove('show'); okMsg.classList.remove('show'); }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function handleFile(file) {
+    clearMsgs();
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showErr('Ye file photo nahi lagti. JPG ya PNG photo choose karo.');
+      return;
+    }
+    fileName = file.name.replace(/\.[^.]+$/, '') || 'photo';
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      origW = img.naturalWidth; origH = img.naturalHeight;
+      var scale = Math.min(1, MAX_SIDE / Math.max(origW, origH));
+      sourceCanvas = document.createElement('canvas');
+      sourceCanvas.width = Math.max(1, Math.round(origW * scale));
+      sourceCanvas.height = Math.max(1, Math.round(origH * scale));
+      var sctx = sourceCanvas.getContext('2d');
+      sctx.imageSmoothingEnabled = true;
+      sctx.imageSmoothingQuality = 'high';
+      sctx.drawImage(img, 0, 0, sourceCanvas.width, sourceCanvas.height);
+      resetControls();
+      toolBox.hidden = false;
+      status.textContent = 'Photo ready hai. Auto Enhance dabao ya slider ghumao.';
+      render();
+      toolBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      showErr('Photo khul nahi payi. Dusri photo try karo (JPG/PNG best rahega).');
+    };
+    img.src = url;
+  }
+
+  drop.addEventListener('click', function () { fileInput.click(); });
+  drop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('drag'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('drag'); });
+  });
+  drop.addEventListener('drop', function (e) {
+    handleFile(e.dataTransfer.files && e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () { handleFile(fileInput.files[0]); });
+
+  function resetControls() {
+    Object.keys(sliders).forEach(function (k) {
+      sliders[k].value = 0;
+      outputs[k].textContent = '0';
+    });
+    upscale.checked = false;
+    stretch = null;
+    showOriginal = false;
+    compareBtn.setAttribute('aria-pressed', 'false');
+    compareBtn.textContent = 'Original Dekho';
+  }
+
+  Object.keys(sliders).forEach(function (k) {
+    sliders[k].addEventListener('input', function () {
+      outputs[k].textContent = sliders[k].value;
+      scheduleRender();
+    });
+  });
+  upscale.addEventListener('change', scheduleRender);
+
+  function scheduleRender() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function () { rafPending = false; render(); });
+  }
+
+  function render() {
+    if (!sourceCanvas) return;
+    var factor = upscale.checked ? 2 : 1;
+    var w = sourceCanvas.width * factor;
+    var h = sourceCanvas.height * factor;
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    if (showOriginal) {
+      ctx.filter = 'none';
+      ctx.drawImage(sourceCanvas, 0, 0, w, h);
+    } else {
+      var b = 100 + Number(sliders.brightness.value);
+      var c = 100 + Number(sliders.contrast.value);
+      var s = 100 + Number(sliders.saturation.value);
+      ctx.filter = 'brightness(' + b + '%) contrast(' + c + '%) saturate(' + s + '%)';
+      ctx.drawImage(sourceCanvas, 0, 0, w, h);
+      ctx.filter = 'none';
+      var sharp = Number(sliders.sharpness.value);
+      if (stretch || sharp > 0) applyPixelPass(ctx, w, h, sharp / 100);
+    }
+    info.textContent = (showOriginal ? 'Original photo' : 'Enhanced photo') +
+      ' — original ' + origW + ' × ' + origH + ' px, download size ' + w + ' × ' + h + ' px';
+  }
+
+  // Histogram stretch (if set) + sharpen convolution blend, in one pass.
+  function applyPixelPass(ctx, w, h, sharpAmount) {
+    var imgData;
+    try { imgData = ctx.getImageData(0, 0, w, h); } catch (e) { return; }
+    var data = imgData.data;
+
+    if (stretch && stretch.hi > stretch.lo) {
+      var lo = stretch.lo, range = stretch.hi - stretch.lo;
+      var lut = new Uint8ClampedArray(256);
+      for (var i = 0; i < 256; i++) lut[i] = clamp(((i - lo) / range) * 255, 0, 255);
+      for (var p = 0; p < data.length; p += 4) {
+        data[p] = lut[data[p]];
+        data[p + 1] = lut[data[p + 1]];
+        data[p + 2] = lut[data[p + 2]];
+      }
+    }
+
+    if (sharpAmount > 0 && w > 2 && h > 2) {
+      var src = new Uint8ClampedArray(data);
+      for (var y = 1; y < h - 1; y++) {
+        for (var x = 1; x < w - 1; x++) {
+          var idx = (y * w + x) * 4;
+          for (var ch = 0; ch < 3; ch++) {
+            var center = src[idx + ch];
+            var conv = 5 * center
+              - src[idx - w * 4 + ch]
+              - src[idx + w * 4 + ch]
+              - src[idx - 4 + ch]
+              - src[idx + 4 + ch];
+            data[idx + ch] = clamp(center + sharpAmount * (conv - center), 0, 255);
+          }
+        }
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  autoBtn.addEventListener('click', function () {
+    if (!sourceCanvas) return;
+    clearMsgs();
+    // Sample luminance histogram from a small copy for speed.
+    var sample = document.createElement('canvas');
+    var sw = Math.min(256, sourceCanvas.width);
+    var sh = Math.max(1, Math.round(sourceCanvas.height * (sw / sourceCanvas.width)));
+    sample.width = sw; sample.height = sh;
+    var sctx = sample.getContext('2d', { willReadFrequently: true });
+    sctx.drawImage(sourceCanvas, 0, 0, sw, sh);
+    var px;
+    try { px = sctx.getImageData(0, 0, sw, sh).data; } catch (e) { px = null; }
+
+    var brightness = 6, contrast = 14;
+    stretch = null;
+    if (px) {
+      var hist = new Array(256).fill(0);
+      var total = 0, sum = 0;
+      for (var i = 0; i < px.length; i += 4) {
+        var lum = Math.round(0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]);
+        hist[lum]++; total++; sum += lum;
+      }
+      var mean = sum / total;
+      var loCount = total * 0.01, hiCount = total * 0.99;
+      var acc = 0, lo = 0, hi = 255;
+      for (var v = 0; v < 256; v++) { acc += hist[v]; if (acc >= loCount) { lo = v; break; } }
+      acc = 0;
+      for (var v2 = 0; v2 < 256; v2++) { acc += hist[v2]; if (acc >= hiCount) { hi = v2; break; } }
+      if (hi - lo >= 40 && (lo > 8 || hi < 247)) stretch = { lo: lo, hi: hi };
+      brightness = clamp(Math.round((128 - mean) / 3), -25, 35);
+      contrast = stretch ? 8 : 16;
+    }
+    sliders.brightness.value = brightness;
+    sliders.contrast.value = contrast;
+    sliders.saturation.value = 18;
+    sliders.sharpness.value = 35;
+    Object.keys(sliders).forEach(function (k) { outputs[k].textContent = sliders[k].value; });
+    showOriginal = false;
+    compareBtn.setAttribute('aria-pressed', 'false');
+    compareBtn.textContent = 'Original Dekho';
+    render();
+    okMsg.textContent = 'Auto Enhance lag gaya! Slider se aur theek kar sakte ho, ya seedha download karo.';
+    okMsg.classList.add('show');
+    status.textContent = '';
+  });
+
+  // Before/after: tap toggles; press-and-hold also peeks at the original.
+  var holdTimer = null, held = false;
+  compareBtn.addEventListener('pointerdown', function () {
+    held = false;
+    holdTimer = setTimeout(function () {
+      held = true;
+      if (!showOriginal) { showOriginal = true; render(); }
+    }, 180);
+  });
+  function endHold() {
+    clearTimeout(holdTimer);
+    if (held) { held = false; showOriginal = false; render(); }
+  }
+  compareBtn.addEventListener('pointerup', endHold);
+  compareBtn.addEventListener('pointerleave', endHold);
+  compareBtn.addEventListener('click', function () {
+    if (held) return;
+    showOriginal = !showOriginal;
+    compareBtn.setAttribute('aria-pressed', String(showOriginal));
+    compareBtn.textContent = showOriginal ? 'Enhanced Dekho' : 'Original Dekho';
+    render();
+  });
+
+  resetBtn.addEventListener('click', function () {
+    resetControls();
+    clearMsgs();
+    status.textContent = 'Reset ho gaya — photo wapas original jaisi hai.';
+    render();
+  });
+
+  function download(type) {
+    if (!sourceCanvas) return;
+    var wasOriginal = showOriginal;
+    if (wasOriginal) { showOriginal = false; render(); }
+    var out = canvas;
+    if (type === 'image/jpeg') {
+      // Flatten transparency on white for JPG.
+      out = document.createElement('canvas');
+      out.width = canvas.width; out.height = canvas.height;
+      var octx = out.getContext('2d');
+      octx.fillStyle = '#ffffff';
+      octx.fillRect(0, 0, out.width, out.height);
+      octx.drawImage(canvas, 0, 0);
+    }
+    out.toBlob(function (blob) {
+      if (wasOriginal) { showOriginal = true; render(); }
+      if (!blob) { showErr('Download ban nahi paya, dobara try karo.'); return; }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName + '-enhanced.' + (type === 'image/jpeg' ? 'jpg' : 'png');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    }, type, 0.92);
+  }
+  $('downloadJpg').addEventListener('click', function () { download('image/jpeg'); });
+  $('downloadPng').addEventListener('click', function () { download('image/png'); });
+})();
+</script>
+</body>
+</html>
