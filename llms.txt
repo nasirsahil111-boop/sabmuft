@@ -10,6 +10,12 @@
 - [GST Invoice Maker](https://sabmuft.in/gst-invoice-maker): Create a GST tax invoice for a shop or business with CGST+SGST or IGST auto-calculation, HSN codes, amount in words (Indian lakh/crore system), 3 invoice designs (Classic, Modern Teal, Minimal) and PDF download/print. Free, no watermark.
 - [Passport Photo Maker](https://sabmuft.in/passport-photo-maker): Make a 35x45mm Indian passport-size photo from any photo — drag/zoom/rotate to frame the face, live preview of an 8-photo 6x4 inch print sheet, and download the print sheet or a single photo. Free, no watermark.
 
+## Pages
+
+- [About](https://sabmuft.in/about): What SabMuft is and why the tools are free.
+- [Contact](https://sabmuft.in/contact): How to reach SabMuft.
+- [Privacy Policy](https://sabmuft.in/privacy): Photos and details stay in the browser; nothing is uploaded or saved on a server.
+
 ## Key facts
 
 - Price: completely free; the site plans to earn from ads later, tools stay free.
