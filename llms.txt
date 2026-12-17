@@ -9,6 +9,11 @@
 - [Resume Builder](https://sabmuft.in/resume-builder): Build a clean resume with 3 templates (Classic, Modern, Minimal), live preview, a smart summary suggestion helper and PDF download via print. Draft auto-saves in the browser. Free, no watermark, no sign-up.
 - [GST Invoice Maker](https://sabmuft.in/gst-invoice-maker): Create a GST tax invoice for a shop or business with CGST+SGST or IGST auto-calculation, HSN codes, amount in words (Indian lakh/crore system), 3 invoice designs (Classic, Modern Teal, Minimal) and PDF download/print. Free, no watermark.
 - [Passport Photo Maker](https://sabmuft.in/passport-photo-maker): Make a 35x45mm Indian passport-size photo from any photo — drag/zoom/rotate to frame the face, live preview of an 8-photo 6x4 inch print sheet, and download the print sheet or a single photo. Free, no watermark.
+- [Exam Photo Resizer](https://sabmuft.in/exam-photo-resizer): Resize government exam photo to 20-50 KB and signature to 10-20 KB with SSC, UPSC, IBPS, RRB and NEET presets, optional name/date stamp. Free, no watermark.
+- [White Background Photo Maker](https://sabmuft.in/white-background-photo): Change a photo background to white (#FFFFFF) for Meesho/Amazon/Flipkart product photos and passport photos. PNG/JPG download, free.
+- [Image Compressor](https://sabmuft.in/image-compressor): Compress a photo to a target size (20/50/100/200 KB presets or custom) in the browser. Free, no watermark.
+- [Fresher Resume Maker](https://sabmuft.in/fresher-resume-maker): Education-first resume for freshers and students with ready career-objective suggestions and A4 PDF download. Free, no watermark.
+- Hindi (Devanagari) versions of the homepage and 5 core tools are at https://sabmuft.in/hi/ with hreflang hi-IN.
 
 ## Pages
 
