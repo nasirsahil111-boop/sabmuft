@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/style.css?v=20261217">
+<link rel="stylesheet" href="/assets/style.css?v=20261217b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -204,7 +204,7 @@
       <p>Photo ka background hatana ho, resume banana ho ya GST invoice — SabMuft ke saare tools free hain. Signup nahi, watermark nahi, aur aapki photo server par nahi jaati.</p>
       <div class="hero-cta">
         <a class="btn" href="/background-remover">Background Remover try karein</a>
-        <a class="btn ghost" href="#tools">Saare 9 tools dekhein</a>
+        <a class="btn ghost" href="#tools">Saare tools dekhein</a>
       </div>
     </div>
     <figure class="ba-figure">
@@ -243,69 +243,74 @@
   </section>
 
   <section aria-label="Free tools" id="tools">
+    <div class="tool-tabs" role="group" aria-label="Tools category se chunein">
+      <button type="button" class="tool-tab is-active" data-filter="all" aria-pressed="true">Saare tools</button>
+      <button type="button" class="tool-tab" data-filter="photos" aria-pressed="false">Photos</button>
+      <button type="button" class="tool-tab" data-filter="documents" aria-pressed="false">Documents</button>
+    </div>
     <div class="tools">
-      <a class="card featured" href="/background-remover">
+      <a class="card featured" href="/background-remover" data-category="photos">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 19M8.5 16.5 20 5"/></svg></span>
         <h2>Background Remover — Transparent &amp; White BG PNG</h2>
         <p>Photo ka background ek click me hatayein, transparent PNG download karein.</p>
         <p class="use">Product photo, poster aur profile photo ke liye sabse upayogi</p>
-        <span class="go">Use karein &rarr;</span>
+        <span class="go">Background hatayein &rarr;</span>
       </a>
-      <a class="card" href="/photo-enhancer">
+      <a class="card" href="/photo-enhancer" data-category="photos">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
         <h2>Photo Enhancer — Clear Blurry Photos &amp; 2x Upscale</h2>
         <p>Dhundli photo ko saaf aur sharp karein, bina kisi app ke.</p>
         <p class="use">Purani ya andheri photo WhatsApp par bhejne se pehle</p>
-        <span class="go">Use karein &rarr;</span>
+        <span class="go">Photo saaf karein &rarr;</span>
       </a>
-      <a class="card" href="/resume-builder">
+      <a class="card" href="/resume-builder" data-category="documents">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
         <h2>Resume Builder — ATS-Friendly PDF, No Watermark</h2>
         <p>Naukri ke liye saaf aur professional resume banayein aur PDF download karein.</p>
         <p class="use">Fresher aur experienced, dono ke liye 3 template</p>
-        <span class="go">Use karein &rarr;</span>
+        <span class="go">Resume banayein &rarr;</span>
       </a>
-      <a class="card" href="/gst-invoice-maker">
+      <a class="card" href="/gst-invoice-maker" data-category="documents">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
         <h2>GST Invoice Maker — CGST/SGST &amp; IGST Tax Bill PDF</h2>
         <p>Dukaan ya business ke liye GST wala bill turant banayein.</p>
         <p class="use">CGST/SGST ya IGST auto-calculate, amount words me</p>
-        <span class="go">Use karein &rarr;</span>
+        <span class="go">GST bill banayein &rarr;</span>
       </a>
-      <a class="card" href="/passport-photo-maker">
+      <a class="card" href="/passport-photo-maker" data-category="photos">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.5 17c.6-1.8 1.9-2.7 3.5-2.7s2.9.9 3.5 2.7M15 10h4M15 14h4"/></svg></span>
         <h2>Passport Photo Maker — 35x45mm &amp; 8-Photo Print Sheet</h2>
         <p>35x45mm passport photo aur print sheet ghar baithe banayein.</p>
         <p class="use">Sarkari form aur exam ke liye 8 photo wali sheet</p>
-        <span class="go">Use karein &rarr;</span>
+        <span class="go">Passport photo banayein &rarr;</span>
       </a>
-      <a class="card" href="/exam-photo-resizer">
+      <a class="card" href="/exam-photo-resizer" data-category="photos">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M5.5 18c.6-1.8 1.9-2.7 3.5-2.7s2.9.9 3.5 2.7M15 9h4M15 13h4"/></svg></span>
         <h2>Exam Photo Resizer — SSC/UPSC Photo &amp; Signature KB</h2>
         <p>Sarkari exam form ke liye photo 20–50 KB aur signature 10–20 KB me karein.</p>
         <p class="use">SSC, UPSC, IBPS, RRB, NEET presets ke saath</p>
-        <span class="go">Use karein &rarr;</span>
+        <span class="go">Exam photo resize karein &rarr;</span>
       </a>
-      <a class="card" href="/white-background-photo">
+      <a class="card" href="/white-background-photo" data-category="photos">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg></span>
         <h2>White Background Photo — Meesho/Amazon Product Photo</h2>
         <p>Photo ka background safed (#FFFFFF) karein, PNG ya JPG download karein.</p>
         <p class="use">Marketplace listing aur passport photo ke liye</p>
-        <span class="go">Use karein &rarr;</span>
+        <span class="go">White background karein &rarr;</span>
       </a>
-      <a class="card" href="/image-compressor">
+      <a class="card" href="/image-compressor" data-category="photos">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg></span>
-        <h2>Image Compressor — Photo 20/50/100 KB Tak</h2>
+        <h2>Image Compressor: Photo 20 KB se 100 KB tak karein</h2>
         <p>Photo ko target KB tak compress karein, quality jitni ho sake bachakar.</p>
         <p class="use">Form upload ki size limit ke liye</p>
-        <span class="go">Use karein &rarr;</span>
+        <span class="go">Photo compress karein &rarr;</span>
       </a>
-      <a class="card" href="/fresher-resume-maker">
+      <a class="card" href="/fresher-resume-maker" data-category="documents">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
         <h2>Fresher Resume Maker — Student Resume PDF Free</h2>
         <p>Education-first fresher resume, ready objective suggestions ke saath.</p>
         <p class="use">Pehli naukri aur student ke liye</p>
-        <span class="go">Use karein &rarr;</span>
+        <span class="go">Fresher resume banayein &rarr;</span>
       </a>
     </div>
   </section>
@@ -422,6 +427,20 @@
     box.addEventListener(t,function(){ dragging=false; });
   });
   setPos(50);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var tabs=document.querySelectorAll(".tool-tab"), cards=document.querySelectorAll(".tools .card[data-category]");
+  if(!tabs.length||!cards.length) return;
+  tabs.forEach(function(tab){
+    tab.addEventListener("click",function(){
+      var f=tab.getAttribute("data-filter");
+      tabs.forEach(function(t){var on=t===tab;t.classList.toggle("is-active",on);t.setAttribute("aria-pressed",on?"true":"false");});
+      cards.forEach(function(c){c.hidden=f!=="all"&&c.getAttribute("data-category")!==f;});
+    });
+  });
 })();
 </script>
 </body>
