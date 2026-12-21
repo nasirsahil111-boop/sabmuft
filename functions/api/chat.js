@@ -136,7 +136,7 @@ async function askWorkersAI(env, messages) {
     });
     const reply = extractReply(result);
     if (reply) return { reply, model: MODEL };
-    throw new Error("empty keys=" + Object.keys(result||{}).join(",") + " raw=" + JSON.stringify(result).slice(0,300));
+    throw new Error("empty");
   } catch (e) {
     const msg = String((e && e.message) || e);
     if (/quota|limit|neuron|429/i.test(msg)) throw e; // quota khatm — chhota model bhi nahi chalega
@@ -184,7 +184,7 @@ export async function onRequestPost(context) {
   for (const route of routes) {
     try {
       const out = await route();
-      if (out && out.reply) return json({ reply: out.reply, model: out.model, primaryError: out.primaryError || null, used: limit.count, limit: DAILY_LIMIT });
+      if (out && out.reply) return json({ reply: out.reply, model: out.model, used: limit.count, limit: DAILY_LIMIT });
     } catch (e) { lastError = e; }
   }
   const msg = String((lastError && lastError.message) || lastError || "");
