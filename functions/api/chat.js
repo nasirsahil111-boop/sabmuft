@@ -135,7 +135,7 @@ async function askWorkersAI(env, messages) {
     });
     const reply = extractReply(result);
     if (reply) return { reply, model: MODEL };
-    throw new Error("empty");
+    throw new Error("empty keys=" + Object.keys(result||{}).join(",") + " raw=" + JSON.stringify(result).slice(0,300));
   } catch (e) {
     const msg = String((e && e.message) || e);
     if (/quota|limit|neuron|429/i.test(msg)) throw e; // quota khatm — chhota model bhi nahi chalega
