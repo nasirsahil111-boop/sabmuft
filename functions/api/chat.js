@@ -9,7 +9,7 @@ const FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const DAILY_LIMIT = 10;
 const MAX_INPUT = 1000;
 const MAX_HISTORY = 10;
-const MAX_TOKENS = 2048;
+const MAX_TOKENS = 1024;
 const TEMPERATURE = 0.4;
 
 const SYSTEM = [
@@ -132,6 +132,7 @@ async function askWorkersAI(env, messages) {
   try {
     const result = await env.AI.run(MODEL, {
       messages, max_tokens: MAX_TOKENS, temperature: TEMPERATURE,
+      chat_template_kwargs: { enable_thinking: false },
     });
     const reply = extractReply(result);
     if (reply) return { reply, model: MODEL };
