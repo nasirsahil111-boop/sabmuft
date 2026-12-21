@@ -9,7 +9,7 @@ const FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const DAILY_LIMIT = 10;
 const MAX_INPUT = 1000;
 const MAX_HISTORY = 10;
-const MAX_TOKENS = 600;
+const MAX_TOKENS = 2048;
 const TEMPERATURE = 0.4;
 
 const SYSTEM = [
