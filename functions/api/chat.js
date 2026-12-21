@@ -4,7 +4,7 @@
 // Keys Cloudflare Pages > Settings > Environment variables me dalni hain.
 // Per-IP roz ki limit Cache API se (approximate, per-colo).
 
-const MODEL = "@cf/qwen/qwen3-30b-a3b-fp8";
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const DAILY_LIMIT = 10;
 const MAX_INPUT = 1000;
