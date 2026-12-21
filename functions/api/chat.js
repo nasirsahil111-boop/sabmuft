@@ -71,7 +71,7 @@ async function askGemini(env, messages) {
       parts: [{ text: m.content }],
     }));
   const res = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
     {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
@@ -87,7 +87,7 @@ async function askGemini(env, messages) {
   const parts =
     (data.candidates && data.candidates[0] && data.candidates[0].content &&
       data.candidates[0].content.parts) || [];
-  return { reply: parts.map((p) => p.text || "").join("").trim(), model: "gemini-2.5-flash" };
+  return { reply: parts.map((p) => p.text || "").join("").trim(), model: "gemini-flash-latest" };
 }
 
 // --- FreeLLM route: Groq (env GROQ_API_KEY) ---
