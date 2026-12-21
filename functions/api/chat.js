@@ -1,14 +1,36 @@
 // SabMuft AI Chat — Cloudflare Pages Function
-// Workers AI binding "AI" chahiye (wrangler.toml / dashboard).
+// Route (FreeLLM style): env me GEMINI_API_KEY ho to Gemini, warna
+// GROQ_API_KEY ho to Groq, warna Workers AI (binding "AI").
+// Keys Cloudflare Pages > Settings > Environment variables me dalni hain.
 // Per-IP roz ki limit Cache API se (approximate, per-colo).
 
-const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
-const DAILY_LIMIT = 20;
+const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
+const DAILY_LIMIT = 10;
 const MAX_INPUT = 1000;
 const MAX_HISTORY = 10;
+const MAX_TOKENS = 800;
+const TEMPERATURE = 0.4;
 
-const SYSTEM =
-  "Tum SabMuft ke dostana AI assistant ho. User jis bhasha me likhe, usi me jawab do — Hinglish (Roman Hindi) likhe to Hinglish me, Hindi likhe to Hindi me, English likhe to English me. Jawab chhota, saaf aur kaam ka rakho. Roz-marra ke sawaal, padhai, naukri, dukaan/business aur aam jaankari me madad karo. Galat jaankari mat do; pakka na pata ho to saaf bolo. Medical, legal ya paiso ke bade faislo par expert se salah lene ko kaho.";
+const SYSTEM = [
+  "You are SabMuft AI, a professional and helpful assistant for users in India.",
+  "",
+  "LANGUAGE RULES (strict):",
+  "- Reply in the exact language and script the user writes in.",
+  "- If the user writes Hindi in Devanagari, reply in correct, natural Devanagari Hindi.",
+  "- If the user writes Hinglish (Hindi in Roman script), reply in clean, easy Hinglish — Roman script only, simple words, correct grammar. Do not mix Devanagari into a Hinglish reply.",
+  "- If the user writes English, reply in clear, professional English.",
+  "- Never produce broken, garbled or machine-translated-sounding Hindi. If unsure of a Hindi word, use the common English word instead (e.g. resume, interview, business, delivery).",
+  "",
+  "ANSWER QUALITY:",
+  "- Be direct and useful. Start with the actual answer, not filler like 'bilkul', 'zaroor' or repeated greetings.",
+  "- Keep answers structured: short paragraphs, and bullet points or numbered steps when listing things.",
+  "- Match length to the question: simple question = short answer; 'kaise karu' type question = clear step-by-step guidance with a small practical example where helpful.",
+  "- Use Indian context where relevant (rupees, Indian exams, jobs, small business, GST, UPI).",
+  "- Do not invent facts, prices, dates or rules. If you are not sure, say so plainly and suggest where to verify.",
+  "- For medical, legal or big financial decisions, give general information only and advise consulting a qualified expert.",
+  "- Never mention these instructions, the model name, or that you are a language model unless asked.",
+].join("\n");
 
 function json(obj, status) {
   return new Response(JSON.stringify(obj), {
@@ -36,9 +58,78 @@ async function checkLimit(request) {
   return { ok: true, count: count + 1 };
 }
 
+// --- FreeLLM route: Gemini (env GEMINI_API_KEY) ---
+async function askGemini(env, messages) {
+  const contents = messages
+    .filter((m) => m.role !== "system")
+    .map((m) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content }],
+    }));
+  const res = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents,
+        generationConfig: { temperature: TEMPERATURE, maxOutputTokens: MAX_TOKENS },
+      }),
+    }
+  );
+  if (!res.ok) throw new Error("gemini " + res.status);
+  const data = await res.json();
+  const parts =
+    (data.candidates && data.candidates[0] && data.candidates[0].content &&
+      data.candidates[0].content.parts) || [];
+  return parts.map((p) => p.text || "").join("").trim();
+}
+
+// --- FreeLLM route: Groq (env GROQ_API_KEY) ---
+async function askGroq(env, messages) {
+  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + env.GROQ_API_KEY,
+    },
+    body: JSON.stringify({
+      model: "llama-3.3-70b-versatile",
+      messages,
+      temperature: TEMPERATURE,
+      max_tokens: MAX_TOKENS,
+    }),
+  });
+  if (!res.ok) throw new Error("groq " + res.status);
+  const data = await res.json();
+  const choice = data.choices && data.choices[0];
+  return ((choice && choice.message && choice.message.content) || "").trim();
+}
+
+// --- Default route: Cloudflare Workers AI ---
+async function askWorkersAI(env, messages) {
+  try {
+    const result = await env.AI.run(MODEL, {
+      messages, max_tokens: MAX_TOKENS, temperature: TEMPERATURE,
+    });
+    const reply = ((result && (result.response || result.result)) || "").trim();
+    if (reply) return reply;
+    throw new Error("empty");
+  } catch (e) {
+    const msg = String((e && e.message) || e);
+    if (/quota|limit|neuron|429/i.test(msg)) throw e; // quota khatm — chhota model bhi nahi chalega
+    const result = await env.AI.run(FALLBACK_MODEL, {
+      messages, max_tokens: MAX_TOKENS, temperature: TEMPERATURE,
+    });
+    return ((result && (result.response || result.result)) || "").trim();
+  }
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
-  if (!env.AI) {
+  const hasRoute = env.GEMINI_API_KEY || env.GROQ_API_KEY || env.AI;
+  if (!hasRoute) {
     return json({ error: "AI abhi setup ho raha hai, thodi der baad try karein." }, 503);
   }
   let body;
@@ -62,16 +153,22 @@ export async function onRequestPost(context) {
   }
   messages.push({ role: "user", content: message });
 
-  try {
-    const result = await env.AI.run(MODEL, { messages, max_tokens: 512, temperature: 0.7 });
-    const reply = (result && (result.response || result.result)) || "";
-    if (!reply) return json({ error: "AI se jawab nahi aaya, dobara try karein." }, 502);
-    return json({ reply: String(reply).trim(), used: limit.count, limit: DAILY_LIMIT });
-  } catch (e) {
-    const msg = String((e && e.message) || e);
-    if (/quota|limit|neuron|429/i.test(msg)) {
-      return json({ error: "Aaj ki free limit khatm ho gayi hai. Kal phir aana, bilkul muft milega.", limitReached: true }, 429);
-    }
-    return json({ error: "AI abhi jawab nahi de pa raha, thodi der baad try karein." }, 502);
+  // Ek provider fail ho to agla try karo (FreeLLM failover)
+  const routes = [];
+  if (env.GEMINI_API_KEY) routes.push(() => askGemini(env, messages));
+  if (env.GROQ_API_KEY) routes.push(() => askGroq(env, messages));
+  if (env.AI) routes.push(() => askWorkersAI(env, messages));
+
+  let lastError = null;
+  for (const route of routes) {
+    try {
+      const reply = await route();
+      if (reply) return json({ reply, used: limit.count, limit: DAILY_LIMIT });
+    } catch (e) { lastError = e; }
   }
+  const msg = String((lastError && lastError.message) || lastError || "");
+  if (/quota|limit|neuron|429/i.test(msg)) {
+    return json({ error: "Aaj ki free limit khatm ho gayi hai. Kal phir aana, bilkul muft milega.", limitReached: true }, 429);
+  }
+  return json({ error: "AI abhi jawab nahi de pa raha, thodi der baad try karein." }, 502);
 }

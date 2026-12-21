@@ -76,7 +76,7 @@
     { "@type": "Question", "name": "Meri chat save hoti hai kya?",
       "acceptedAnswer": { "@type": "Answer", "text": "Chat history sirf aapke phone ke browser me rehti hai. Hum aapki chat server par save nahi karte. Page par diya 'Chat saaf karein' button dabakar kabhi bhi mita sakte hain." } },
     { "@type": "Question", "name": "Roz kitne sawaal puch sakte hain?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Roz 20 message free hain. Ye limit isliye hai taaki free seva sabke liye chalti rahe." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "Roz 10 message free hain. Ye limit isliye hai taaki free seva sabke liye chalti rahe." } }
   ]
 }
 </script>
@@ -97,7 +97,7 @@
 <nav class="main" aria-label="Main navigation"><a href="/">Home</a><a href="/ai-chat" aria-current="page">AI Chat</a><a href="/background-remover">Background Remover</a><a href="/photo-enhancer">Photo Enhancer</a><a href="/resume-builder">Resume Builder</a><a href="/gst-invoice-maker">GST Invoice</a><a href="/passport-photo-maker">Passport Photo</a></nav>
 </div></header>
 <main class="wrap">
-<div class="page-head"><h1>AI Chat — Bilkul Muft, Bina Signup</h1><p>Sawaal puchein, padhai ya naukri me madad lein, ya bas baat karein — Hindi, Hinglish ya English me. Na account, na app, na paise.</p><div class="badges" style="justify-content:flex-start"><span class="badge">Bilkul free</span><span class="badge">No signup</span><span class="badge">Hindi / Hinglish / English</span><span class="badge">Roz 20 message free</span></div></div>
+<div class="page-head"><h1>AI Chat — Bilkul Muft, Bina Signup</h1><p>Sawaal puchein, padhai ya naukri me madad lein, ya bas baat karein — Hindi, Hinglish ya English me. Na account, na app, na paise.</p><div class="badges" style="justify-content:flex-start"><span class="badge">Bilkul free</span><span class="badge">No signup</span><span class="badge">Hindi / Hinglish / English</span><span class="badge">Roz 10 message free</span></div></div>
 
 <section class="panel chat-panel" aria-label="AI chat">
 <div class="chat-box" id="chatBox" aria-live="polite"></div>
@@ -105,13 +105,13 @@
 <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Apna sawaal likhein…" aria-label="Apna sawaal likhein"></textarea>
 <button class="btn" id="sendBtn" type="submit">Bhejein</button>
 </form>
-<div class="chat-meta"><span id="limitInfo">Roz 20 message free</span><button type="button" id="clearBtn">Chat saaf karein</button></div>
+<div class="chat-meta"><span id="limitInfo">Roz 10 message free</span><button type="button" id="clearBtn">Chat saaf karein</button></div>
 </section>
 
 <section class="block guide" aria-label="AI chat free">
 <h2>Free AI chat — bina signup ke</h2>
 <p>SabMuft ka <strong>free AI chat</strong> aapke roz ke sawaalo ke liye hai — <strong>padhai ke sawaal</strong>, <strong>naukri aur resume ki salah</strong>, dukaan/business ke idea, angrezi me kuch likhwana, ya koi bhi jaankari. Aap <strong>Hindi, Hinglish ya English</strong> — jis bhasha me likhenge, jawab usi me milega.</p>
-<p>Baaki AI websites signup, app ya paise maangti hain. Yahan aisa kuch nahi — page kholein, sawaal likhein, jawab paayein. Roz 20 message free hain taaki ye seva sabke liye muft chalti rahe.</p>
+<p>Baaki AI websites signup, app ya paise maangti hain. Yahan aisa kuch nahi — page kholein, sawaal likhein, jawab paayein. Roz 10 message free hain taaki ye seva sabke liye muft chalti rahe.</p>
 <p>Ek baat dhyan rahe: AI kabhi-kabhi galti kar sakta hai. Bade faislo — ilaaj, kanoon ya paiso — ke liye expert ki salah zaroor lein.</p>
 </section>
 
@@ -119,7 +119,7 @@
 <details><summary>AI chat sach me free hai kya?</summary><p>Haan, bilkul free hai. Na signup, na app, na paise. Roz ki ek chhoti si free limit hai taaki sabko mauka mile — limit khatm ho to kal phir aa jayein.</p></details>
 <details><summary>Hindi ya Hinglish me baat kar sakte hain kya?</summary><p>Haan. Aap jis bhasha me likhenge — Hindi, Hinglish (Roman Hindi) ya English — AI usi bhasha me jawab dega.</p></details>
 <details><summary>Meri chat save hoti hai kya?</summary><p>Chat history sirf aapke phone ke browser me rehti hai. Hum aapki chat server par save nahi karte. Upar diya "Chat saaf karein" button dabakar kabhi bhi mita sakte hain.</p></details>
-<details><summary>Roz kitne sawaal puch sakte hain?</summary><p>Roz 20 message free hain. Ye limit isliye hai taaki free seva sabke liye chalti rahe.</p></details>
+<details><summary>Roz kitne sawaal puch sakte hain?</summary><p>Roz 10 message free hain. Ye limit isliye hai taaki free seva sabke liye chalti rahe.</p></details>
 </section>
 
 <section class="block" aria-label="Dusre free tools"><h2>Dusre free tools bhi try karein</h2><div class="other-tools"><a href="/resume-builder">Resume Builder<small>ATS resume PDF, bina watermark</small></a><a href="/background-remover">Background Remover<small>Background hatayein, transparent PNG lein</small></a><a href="/gst-invoice-maker">GST Invoice Maker<small>CGST/SGST bill turant banayein</small></a><a href="/passport-photo-maker">Passport Photo Maker<small>35x45mm photo + print sheet</small></a></div></section>
@@ -173,7 +173,7 @@
   if(history.length){ history.forEach(function(h){ bubble(h.role,h.content); }); }
   else renderEmpty();
 
-  clearBtn.addEventListener("click",function(){ history=[]; save(); renderEmpty(); limitInfo.textContent="Roz 20 message free"; });
+  clearBtn.addEventListener("click",function(){ history=[]; save(); renderEmpty(); limitInfo.textContent="Roz 10 message free"; });
   input.addEventListener("keydown",function(e){
     if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); form.requestSubmit(); }
   });
