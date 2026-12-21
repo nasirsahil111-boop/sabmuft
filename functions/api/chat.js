@@ -183,12 +183,12 @@ export async function onRequestPost(context) {
   if (env.GROQ_API_KEY) routes.push(() => askGroq(env, messages));
   if (env.AI) routes.push(() => askWorkersAI(env, messages));
 
-  let lastError = null;
+  let lastError = null; const tried = [];
   for (const route of routes) {
     try {
       const out = await route();
-      if (out && out.reply) return json({ reply: out.reply, model: out.model, used: limit.count, limit: DAILY_LIMIT });
-    } catch (e) { lastError = e; }
+      if (out && out.reply) return json({ reply: out.reply, model: out.model, used: limit.count, limit: DAILY_LIMIT, tried });
+    } catch (e) { lastError = e; tried.push(String((e && e.message) || e).slice(0,80)); }
   }
   const msg = String((lastError && lastError.message) || lastError || "");
   if (/quota|limit|neuron|429/i.test(msg)) {
