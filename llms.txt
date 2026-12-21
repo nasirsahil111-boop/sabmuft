@@ -13,6 +13,7 @@
 - [White Background Photo Maker](https://sabmuft.in/white-background-photo): Change a photo background to white (#FFFFFF) for Meesho/Amazon/Flipkart product photos and passport photos. PNG/JPG download, free.
 - [Image Compressor](https://sabmuft.in/image-compressor): Compress a photo to a target size (20/50/100/200 KB presets or custom) in the browser. Free, no watermark.
 - [Fresher Resume Maker](https://sabmuft.in/fresher-resume-maker): Education-first resume for freshers and students with ready career-objective suggestions and A4 PDF download. Free, no watermark.
+- [AI Chat](https://sabmuft.in/ai-chat): Free AI chat bina signup — Hindi, Hinglish ya English me sawaal puchein, roz 20 message free. Chat history sirf browser me rehti hai.
 - Hindi (Devanagari) versions of the homepage and 5 core tools are at https://sabmuft.in/hi/ with hreflang hi-IN.
 
 ## Pages
