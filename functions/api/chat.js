@@ -126,7 +126,7 @@ async function askWorkersAI(env, messages) {
     const result = await env.AI.run(FALLBACK_MODEL, {
       messages, max_tokens: MAX_TOKENS, temperature: TEMPERATURE,
     });
-    return { reply: ((result && (result.response || result.result)) || "").trim(), model: FALLBACK_MODEL };
+    return { reply: ((result && (result.response || result.result)) || "").trim(), model: FALLBACK_MODEL, primaryError: msg.slice(0,200) };
   }
 }
 
@@ -167,7 +167,7 @@ export async function onRequestPost(context) {
   for (const route of routes) {
     try {
       const out = await route();
-      if (out && out.reply) return json({ reply: out.reply, model: out.model, used: limit.count, limit: DAILY_LIMIT });
+      if (out && out.reply) return json({ reply: out.reply, model: out.model, primaryError: out.primaryError || null, used: limit.count, limit: DAILY_LIMIT });
     } catch (e) { lastError = e; }
   }
   const msg = String((lastError && lastError.message) || lastError || "");
