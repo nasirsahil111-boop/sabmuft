@@ -156,7 +156,11 @@
   function bubble(role,text){
     var d=document.createElement("div");
     d.className="bubble "+(role==="user"?"user":role==="err"?"err":"ai");
-    d.textContent=text; box.appendChild(d); box.scrollTop=box.scrollHeight; return d;
+    if(role==="ai"){
+      var esc=text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      d.innerHTML=esc.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+    }else d.textContent=text;
+    box.appendChild(d); box.scrollTop=box.scrollHeight; return d;
   }
   function renderEmpty(){
     box.innerHTML="";

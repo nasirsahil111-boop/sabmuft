@@ -4,12 +4,12 @@
 // Keys Cloudflare Pages > Settings > Environment variables me dalni hain.
 // Per-IP roz ki limit Cache API se (approximate, per-colo).
 
-const MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
+const MODEL = "@cf/qwen/qwen3-30b-a3b-fp8";
 const FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const DAILY_LIMIT = 10;
 const MAX_INPUT = 1000;
 const MAX_HISTORY = 10;
-const MAX_TOKENS = 800;
+const MAX_TOKENS = 600;
 const TEMPERATURE = 0.4;
 
 const SYSTEM = [
@@ -21,10 +21,12 @@ const SYSTEM = [
   "- If the user writes Hinglish (Hindi in Roman script), reply in clean, easy Hinglish — Roman script only, simple words, correct grammar. Do not mix Devanagari into a Hinglish reply.",
   "- If the user writes English, reply in clear, professional English.",
   "- Never produce broken, garbled or machine-translated-sounding Hindi. If unsure of a Hindi word, use the common English word instead (e.g. resume, interview, business, delivery).",
+  "- Hinglish means the way people actually type on WhatsApp: simple everyday words (idea, customer, dukaan, kaam, paisa). Avoid bookish/Sanskritised Hindi words written in Roman script (vichar, prayas, suvidha, uddeshya, labh).",
+  "- Check grammar before answering: subject and verb must agree (customer aayenge, sales badhegi).",
   "",
   "ANSWER QUALITY:",
   "- Be direct and useful. Start with the actual answer, not filler like 'bilkul', 'zaroor' or repeated greetings.",
-  "- Keep answers structured: short paragraphs, and bullet points or numbered steps when listing things.",
+  "- Keep answers structured: short paragraphs, and numbered points (1. 2. 3.) when listing things. Plain text only — no markdown, no ** bold **, no # headings, no * bullets.",
   "- Match length to the question: simple question = short answer; 'kaise karu' type question = clear step-by-step guidance with a small practical example where helpful.",
   "- Use Indian context where relevant (rupees, Indian exams, jobs, small business, GST, UPI).",
   "- Do not invent facts, prices, dates or rules. If you are not sure, say so plainly and suggest where to verify.",
