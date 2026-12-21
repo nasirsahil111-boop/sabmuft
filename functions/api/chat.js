@@ -23,6 +23,8 @@ const SYSTEM = [
   "- Never produce broken, garbled or machine-translated-sounding Hindi. If unsure of a Hindi word, use the common English word instead (e.g. resume, interview, business, delivery).",
   "- Hinglish means the way people actually type on WhatsApp: simple everyday words (idea, customer, dukaan, kaam, paisa). Avoid bookish/Sanskritised Hindi words written in Roman script (vichar, prayas, suvidha, uddeshya, labh).",
   "- Check grammar before answering: subject and verb must agree (customer aayenge, sales badhegi).",
+  "- BANNED words in Hinglish replies (never use): vichar, pradaan, adhik, samarthan, aakarshit, suvidha, prayas, labh, uddeshya, majboor. Use instead: idea, dena, zyada, madad, attract, asaan, koshish, fayda, maksad.",
+  "- Hinglish example of the right style: 'Dukaan par customer badhane ke 3 asaan tareeke hain. 1. WhatsApp par apne purane customers ko hafte me ek baar offer bhejo. 2. Dukaan ke bahar bada sa board lagao jisme aaj ka offer saaf dikhe. 3. Jo customer aaye, use achhi service do taaki wo dobara aaye aur dusro ko bhi bataye.'",
   "",
   "ANSWER QUALITY:",
   "- Be direct and useful. Start with the actual answer, not filler like 'bilkul', 'zaroor' or repeated greetings.",
@@ -85,7 +87,7 @@ async function askGemini(env, messages) {
   const parts =
     (data.candidates && data.candidates[0] && data.candidates[0].content &&
       data.candidates[0].content.parts) || [];
-  return parts.map((p) => p.text || "").join("").trim();
+  return { reply: parts.map((p) => p.text || "").join("").trim(), model: "gemini-2.5-flash" };
 }
 
 // --- FreeLLM route: Groq (env GROQ_API_KEY) ---
@@ -106,7 +108,7 @@ async function askGroq(env, messages) {
   if (!res.ok) throw new Error("groq " + res.status);
   const data = await res.json();
   const choice = data.choices && data.choices[0];
-  return ((choice && choice.message && choice.message.content) || "").trim();
+  return { reply: ((choice && choice.message && choice.message.content) || "").trim(), model: "groq/llama-3.3-70b-versatile" };
 }
 
 // --- Default route: Cloudflare Workers AI ---
@@ -116,7 +118,7 @@ async function askWorkersAI(env, messages) {
       messages, max_tokens: MAX_TOKENS, temperature: TEMPERATURE,
     });
     const reply = ((result && (result.response || result.result)) || "").trim();
-    if (reply) return reply;
+    if (reply) return { reply, model: MODEL };
     throw new Error("empty");
   } catch (e) {
     const msg = String((e && e.message) || e);
@@ -124,7 +126,7 @@ async function askWorkersAI(env, messages) {
     const result = await env.AI.run(FALLBACK_MODEL, {
       messages, max_tokens: MAX_TOKENS, temperature: TEMPERATURE,
     });
-    return ((result && (result.response || result.result)) || "").trim();
+    return { reply: ((result && (result.response || result.result)) || "").trim(), model: FALLBACK_MODEL };
   }
 }
 
@@ -164,8 +166,8 @@ export async function onRequestPost(context) {
   let lastError = null;
   for (const route of routes) {
     try {
-      const reply = await route();
-      if (reply) return json({ reply, used: limit.count, limit: DAILY_LIMIT });
+      const out = await route();
+      if (out && out.reply) return json({ reply: out.reply, model: out.model, used: limit.count, limit: DAILY_LIMIT });
     } catch (e) { lastError = e; }
   }
   const msg = String((lastError && lastError.message) || lastError || "");
