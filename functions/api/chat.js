@@ -4,7 +4,7 @@
 // Keys Cloudflare Pages > Settings > Environment variables me dalni hain.
 // Per-IP roz ki limit Cache API se (approximate, per-colo).
 
-const MODEL = "@cf/openai/gpt-oss-20b";
+const MODEL = "@cf/qwen/qwen3-30b-a3b-fp8";
 const FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const DAILY_LIMIT = 10;
 const MAX_INPUT = 1000;
@@ -111,13 +111,29 @@ async function askGroq(env, messages) {
   return { reply: ((choice && choice.message && choice.message.content) || "").trim(), model: "groq/llama-3.3-70b-versatile" };
 }
 
+
+function extractReply(result) {
+  if (!result) return "";
+  if (typeof result.response === "string" && result.response.trim()) return result.response.trim();
+  if (typeof result.result === "string" && result.result.trim()) return result.result.trim();
+  const choice = result.choices && result.choices[0];
+  const c = choice && choice.message && choice.message.content;
+  if (typeof c === "string" && c.trim()) return c.trim();
+  if (typeof result.output_text === "string" && result.output_text.trim()) return result.output_text.trim();
+  if (Array.isArray(result.output)) {
+    const t = result.output.flatMap((o) => (o.content || []).map((x) => x.text || "")).join("").trim();
+    if (t) return t;
+  }
+  return "";
+}
+
 // --- Default route: Cloudflare Workers AI ---
 async function askWorkersAI(env, messages) {
   try {
     const result = await env.AI.run(MODEL, {
       messages, max_tokens: MAX_TOKENS, temperature: TEMPERATURE,
     });
-    const reply = ((result && (result.response || result.result)) || "").trim();
+    const reply = extractReply(result);
     if (reply) return { reply, model: MODEL };
     throw new Error("empty");
   } catch (e) {
@@ -126,7 +142,7 @@ async function askWorkersAI(env, messages) {
     const result = await env.AI.run(FALLBACK_MODEL, {
       messages, max_tokens: MAX_TOKENS, temperature: TEMPERATURE,
     });
-    return { reply: ((result && (result.response || result.result)) || "").trim(), model: FALLBACK_MODEL, primaryError: msg.slice(0,200) };
+    return { reply: extractReply(result), model: FALLBACK_MODEL, primaryError: msg.slice(0,200) };
   }
 }
 
