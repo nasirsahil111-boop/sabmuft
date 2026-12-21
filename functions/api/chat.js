@@ -172,6 +172,9 @@ export async function onRequestPost(context) {
       messages.push({ role: h.role, content: h.content.slice(0, MAX_INPUT) });
     }
   }
+  if (/[\u0900-\u097F]/.test(message)) {
+    messages.push({ role: "system", content: "IMPORTANT: The user wrote in Devanagari Hindi. Your entire reply MUST be in Devanagari script (देवनागरी), not Roman Hinglish. English words like resume, summary, job may stay in English letters, but all Hindi must be Devanagari." });
+  }
   messages.push({ role: "user", content: message });
 
   // Ek provider fail ho to agla try karo (FreeLLM failover)
