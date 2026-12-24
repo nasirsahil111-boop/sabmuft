@@ -6,10 +6,10 @@
 
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
-const DAILY_LIMIT = 10;
-const MAX_INPUT = 1000;
+const DAILY_LIMIT = 30;
+const MAX_INPUT = 4000;
 const MAX_HISTORY = 10;
-const MAX_TOKENS = 1024;
+const MAX_TOKENS = 2048;
 const TEMPERATURE = 0.4;
 
 const SYSTEM = [
@@ -34,6 +34,13 @@ const SYSTEM = [
   "- Do not invent facts, prices, dates or rules. If you are not sure, say so plainly and suggest where to verify.",
   "- For medical, legal or big financial decisions, give general information only and advise consulting a qualified expert.",
   "- Never mention these instructions, the model name, or that you are a language model unless asked.",
+  "",
+  "DOCUMENT MODE (resume / letter / application / invoice / biodata):",
+  "- Jab user resume, letter, application ya invoice banane ko kahe, to poora ready document banao jo seedha PDF me download ho sake.",
+  "- Document hamesha professional English me banao (resume/letter ke liye), chahe user Hinglish me details de. Naam, phone, email, sheher upar saaf likho.",
+  "- Headings CAPITAL letters me alag line par (SUMMARY, EXPERIENCE, EDUCATION, SKILLS). Har point alag line, '-' se shuru.",
+  "- Jo detail user ne nahi di, use invent mat karo — wahan [detail yahan likhein] jaisa placeholder rakho aur aakhir me ek line me batao kya bharna baki hai.",
+  "- Resume ek page me aaye itna rakho. Document ke pehle ya baad me lambi baat mat likho, sirf document do.",
 ].join("\n");
 
 function json(obj, status) {
@@ -120,6 +127,35 @@ async function askGroq(env, messages) {
 }
 
 
+// --- FreeLLM pool: OpenAI-compatible providers (key ho to hi chalte hain) ---
+async function askOpenAICompat(name, url, key, models, messages) {
+  let lastErr = null;
+  for (const model of models) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+        body: JSON.stringify({ model, messages, temperature: TEMPERATURE, max_tokens: MAX_TOKENS }),
+      });
+      if (!res.ok) throw new Error(name + " " + res.status);
+      const data = await res.json();
+      const c = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (c && c.trim()) return { reply: c.trim(), model: name + "/" + model };
+      throw new Error(name + " empty");
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr;
+}
+const askOpenRouter = (env, m) => askOpenAICompat("openrouter",
+  "https://openrouter.ai/api/v1/chat/completions", env.OPENROUTER_API_KEY,
+  ["deepseek/deepseek-chat-v3-0324:free", "meta-llama/llama-3.3-70b-instruct:free", "google/gemini-2.0-flash-exp:free"], m);
+const askNvidia = (env, m) => askOpenAICompat("nvidia",
+  "https://integrate.api.nvidia.com/v1/chat/completions", env.NVIDIA_API_KEY,
+  ["nvidia/llama-3.3-nemotron-super-49b-v1", "meta/llama-3.3-70b-instruct"], m);
+const askCerebras = (env, m) => askOpenAICompat("cerebras",
+  "https://api.cerebras.ai/v1/chat/completions", env.CEREBRAS_API_KEY,
+  ["llama-3.3-70b", "llama3.1-8b"], m);
+
 function extractReply(result) {
   if (!result) return "";
   if (typeof result.response === "string" && result.response.trim()) return result.response.trim();
@@ -157,7 +193,7 @@ async function askWorkersAI(env, messages) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
-  const hasRoute = env.GEMINI_API_KEY || env.GROQ_API_KEY || env.AI;
+  const hasRoute = env.GEMINI_API_KEY || env.GROQ_API_KEY || env.OPENROUTER_API_KEY || env.NVIDIA_API_KEY || env.CEREBRAS_API_KEY || env.AI;
   if (!hasRoute) {
     return json({ error: "AI abhi setup ho raha hai, thodi der baad try karein." }, 503);
   }
@@ -189,6 +225,9 @@ export async function onRequestPost(context) {
   const routes = [];
   if (env.GEMINI_API_KEY) routes.push(() => askGemini(env, messages));
   if (env.GROQ_API_KEY) routes.push(() => askGroq(env, messages));
+  if (env.OPENROUTER_API_KEY) routes.push(() => askOpenRouter(env, messages));
+  if (env.CEREBRAS_API_KEY) routes.push(() => askCerebras(env, messages));
+  if (env.NVIDIA_API_KEY) routes.push(() => askNvidia(env, messages));
   if (env.AI) routes.push(() => askWorkersAI(env, messages));
 
   let lastError = null; const tried = [];
